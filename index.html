@@ -49,6 +49,9 @@ header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,3
 .pin small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
 .pin:hover{background:var(--ink);color:#fff}.pin:hover small{color:#ddd}
 .pin.d{background:var(--grad);color:#fff}
+.pin.res{background:#fff4e5;color:#9a5b00;box-shadow:0 0 0 2px #f5a524,0 2px 8px rgba(0,0,0,.3)}.pin.res small{color:#9a5b00}
+.pin.res:hover{background:#9a5b00;color:#fff}.pin.res:hover small{color:#fde7c4}
+.pin.off{opacity:.6;filter:grayscale(1)}
 .leaflet-popup-content-wrapper{border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:0;overflow:hidden}
 .leaflet-popup-tip{box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .leaflet-container a.leaflet-popup-close-button{top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--gray);color:var(--ink);font:400 22px/30px var(--f);text-align:center;padding:0}
@@ -71,6 +74,13 @@ header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,3
 .rep{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:0;padding:14px 0 2px;color:var(--mut);font:500 14px var(--f);cursor:pointer;text-decoration:none}
 .rep:hover{color:#c13515}.rep:disabled{opacity:.6;cursor:default}
 .mine{display:flex;gap:8px;margin-top:10px}.mine .btn{flex:1;height:42px;padding:0 12px;font-size:14px}
+.rep+.rep{padding-top:6px}
+.pp .lab{margin:12px 0 6px}
+.stb{display:inline-block;border-radius:999px;padding:4px 11px;font:700 12px var(--f);margin:0 6px 10px 0;background:#fff4e5;color:#9a5b00}.stb.off{background:#eee;color:#555}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:var(--gray);border-radius:14px;padding:8px 12px}.stat b{display:block;font:800 20px/1.1 var(--f)}.stat span{font-size:12px;color:var(--mut);line-height:1.25;display:block}
+.est{display:flex;gap:6px}
+.seg{flex:1;height:34px;padding:0 6px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font:600 12.5px var(--f);cursor:pointer}.seg.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .desc{white-space:pre-wrap;word-break:break-word;margin:14px 0 0;padding-bottom:4px;font-size:16px;line-height:1.5}
 .stack{display:grid;gap:10px}
 .gal{position:relative;margin:-26px -24px 14px;height:190px;background:var(--gray)}
@@ -138,6 +148,7 @@ header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,3
  .wab{height:42px;font-size:14.5px}.wab svg{width:18px;height:18px}
  .rep{padding:9px 0 0;font-size:12.5px}
  .mine .btn{height:38px;font-size:13px}
+ .stat b{font-size:17px}.stat span{font-size:11px}.seg{height:32px;font-size:12px}
  .leaflet-container a.leaflet-popup-close-button{top:8px;right:8px;width:26px;height:26px;font-size:18px;line-height:24px}
 }
 </style>
@@ -165,14 +176,17 @@ const pr=p=>fmt(p.price)+(p.operacion==="alquiler"?" /mes":"");
 const OP={venta:"venta",alquiler:"alquiler",permuta:"permuta"};
 const TIPO={depto:"Depto",ph:"PH",casa:"Casa",terreno:"Terreno"};
 const AMEN=["Balcón","Cochera","Terraza","Pileta","SUM","Parrilla","Baulera"];
+const CERR={venta:"Vendido",alquiler:"Alquilado",permuta:"Permutado"};
+const cerr=p=>CERR[p.operacion]||"Cerrado";
 
 /* ===== DATOS LEGALES: COMPLETAR ANTES DE PUBLICAR ===== */
 const EMP={nombre:"[NOMBRE Y APELLIDO O RAZÓN SOCIAL]",cuit:"[CUIT/CUIL]",dom:"[DOMICILIO LEGAL EN CABA]",mail:"[EMAIL DE CONTACTO]"};
-const TERMS_V="2026-11-28"; // cambiá esta versión cada vez que modifiques los textos legales
+const TERMS_V="2026-11-28.2"; // cambiá esta versión cada vez que modifiques los textos legales
 
 if(!CFG.url||!CFG.key||String(CFG.url).startsWith("PEGAR")){document.body.append(Object.assign(mk("div","msg err","Falta configurar Supabase en config.js."),{style:"padding:20px"}));throw new Error("config")}
 const sb=supabase.createClient(CFG.url,CFG.key);
-let user=null,pins=[],mine=new Set(),pmin=0,pmax=Infinity,draft=null,placing=false,panel=null,dm=null,last="";
+let user=null,pins=[],mine=new Set(),pmin=0,pmax=Infinity,draft=null,placing=false,panel=null,dm=null,last="",mineRows=[],markers=new Map();
+let deep=new URLSearchParams(location.search).get("p")||"";if(!/^[0-9a-f-]{36}$/i.test(deep))deep="";
 let f={op:[],tipo:[],amb:0,am:[]};
 
 const map=L.map("map",{zoomControl:false}).setView([-34.6037,-58.42],12);
@@ -182,19 +196,26 @@ const layer=L.layerGroup().addTo(map);
 function icon(cls,a,b){const w=mk("div","pin"+(cls?" "+cls:""));w.append(mk("span",0,a));if(b)w.append(mk("small",0,b));return L.divIcon({className:"pinw",html:w,iconSize:[0,0]})}
 const vis=()=>pins.filter(p=>p.price>=pmin&&p.price<=pmax&&(!f.op.length||f.op.includes(p.operacion))&&(!f.tipo.length||f.tipo.includes(p.tipo))&&(p.ambientes||0)>=f.amb&&f.am.every(a=>(p.amenities||[]).includes(a)));
 const badge=()=>{const n=f.op.length+f.tipo.length+(f.amb?1:0)+f.am.length;$("#fbtn .cn").textContent=n||""};
-function draw(){layer.clearLayers();
- vis().forEach(p=>L.marker([p.lat,p.lon],{icon:icon("",(TIPO[p.tipo]||"Depto")+" · "+pr(p),p.name)}).addTo(layer).bindPopup(()=>popup(p),{autoPanPadding:[30,80]}))}
+function draw(){layer.clearLayers();markers=new Map();
+ vis().forEach(p=>{const cls=p.estado==="reservado"?"res":p.estado==="cerrado"?"off":"",pre=p.estado==="reservado"?"Reservado · ":p.estado==="cerrado"?cerr(p)+" · ":"";
+  const m=L.marker([p.lat,p.lon],{icon:icon(cls,(TIPO[p.tipo]||"Depto")+" · "+pr(p),pre+p.name)}).addTo(layer).bindPopup(()=>popup(p),{autoPanPadding:[30,80],maxHeight:Math.max(280,innerHeight-190)});
+  markers.set(p.id,m)})}
+function openDeep(){if(!deep)return;const m=markers.get(deep);if(!m)return;deep="";map.setView(m.getLatLng(),17);m.openPopup()}
 const COLS="id,name,phone,price,descr,lat,lon,operacion,tipo,ambientes,banios,m2,amenities,es_inmobiliaria,fotos";
-async function loadMine(){mine=new Set();if(!user)return;
- const r=await sb.from("pins").select("id").eq("user_id",user.id);
- if(!r.error)(r.data||[]).forEach(x=>mine.add(x.id))}
+async function loadMine(){mine=new Set();mineRows=[];if(!user)return;
+ let r=await sb.from("pins").select(COLS+",estado").eq("user_id",user.id);
+ if(r.error)r=await sb.from("pins").select(COLS).eq("user_id",user.id); // todavía sin migrar estado
+ if(r.error){r=await sb.from("pins").select("id").eq("user_id",user.id);if(!r.error)(r.data||[]).forEach(x=>mine.add(x.id));return}
+ (r.data||[]).forEach(x=>{mine.add(x.id);mineRows.push(x)})}
 async function load(){
- let r=await sb.from("pins_public_v2").select(COLS);
+ let r=await sb.from("pins_public_v3").select(COLS+",estado");
+ if(r.error)r=await sb.from("pins_public_v2").select(COLS); // todavía sin migrar estado/estadísticas
  if(r.error)r=await sb.from("pins_public").select("id,name,phone,price,descr,lat,lon"); // todavía sin migrar
  if(r.error)return;
  if(user)await loadMine();
- const s=JSON.stringify(r.data||[]);if(s===last)return; // evita cerrar popups abiertos si no hubo cambios
- last=s;pins=(r.data||[]).map(p=>({operacion:"venta",tipo:"depto",amenities:[],es_inmobiliaria:false,fotos:[],...p}));draw()}
+ const by=new Map((r.data||[]).map(p=>[p.id,p]));mineRows.forEach(p=>by.set(p.id,p)); // el dueño ve también sus avisos cerrados
+ const arr=[...by.values()],s=JSON.stringify(arr);if(s===last)return; // evita cerrar popups abiertos si no hubo cambios
+ last=s;pins=arr.map(p=>({operacion:"venta",tipo:"depto",amenities:[],es_inmobiliaria:false,fotos:[],...p,estado:p.estado||"disponible"}));draw();openDeep()}
 const waNum=v=>{let d=String(v).replace(/\D/g,"").replace(/^0+/,"");if(d.length===10)d="549"+d;else if(/^54\d{10}$/.test(d))d="549"+d.slice(2);return d};
 
 function popup(p){
@@ -203,18 +224,26 @@ function popup(p){
  sp.innerHTML='<i><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';sp.append(p.es_inmobiliaria?"Inmobiliaria":"Dueño directo");
  t.append(mk("b",0,p.name),sp);own.append(av,t);
  const a=mk("a","btn blk wab");a.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>');a.append("Escribir por WhatsApp");
- a.href="https://wa.me/"+p.phone+"?text="+encodeURIComponent("Hola "+p.name+", vi tu "+(TIPO[p.tipo]||"depto").toLowerCase()+" de "+pr(p)+" en Ladrillo Hub. ¿Sigue disponible?");a.target="_blank";a.rel="noopener";
+ a.href="https://wa.me/"+p.phone+"?text="+encodeURIComponent("Hola "+p.name+", vi tu "+(TIPO[p.tipo]||"depto").toLowerCase()+" de "+pr(p)+" en Ladrillo Hub. ¿Sigue disponible?");a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>{if(!mine.has(p.id))track(p.id,"whatsapp")});
 
  const sp2=mk("div","specs");
  [p.ambientes&&p.ambientes+" amb",p.banios&&p.banios+(p.banios>1?" baños":" baño"),p.m2&&p.m2+" m²"].filter(Boolean).forEach(x=>sp2.append(mk("span",0,x)));
  (p.amenities||[]).forEach(x=>sp2.append(mk("span","am",x)));
+ if(p.estado==="reservado")d.append(mk("span","stb","Reservado"));
+ else if(p.estado==="cerrado")d.append(mk("span","stb off",cerr(p)+" · solo lo ves vos"));
  d.append(mk("span","ptag",(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")),mk("div","price",pr(p)));
  if(sp2.children.length)d.append(sp2);
  d.append(mk("div","desc",p.descr),own,a);
+ const shb=mk("button","rep","Compartir este aviso");shb.type="button";shb.onclick=()=>compartir(p,shb);d.append(shb);
  if(mine.has(p.id)){
+  const st=mk("div","stats"),sv=mk("b",0,"–"),sw=mk("b",0,"–"),l1=mk("span",0,"vistas"),l2=mk("span",0,"toques en WhatsApp"),c1=mk("div","stat"),c2=mk("div","stat");
+  c1.append(sv,l1);c2.append(sw,l2);st.append(c1,c2);
+  Promise.resolve(sb.rpc("pin_stats",{p_pin:p.id})).then(({data,error})=>{if(error||!data){st.remove();return}
+   sv.textContent=data.vistas||0;sw.textContent=data.wa||0;l1.textContent="vistas ("+(data.vistas7||0)+" esta semana)";l2.textContent="toques en WhatsApp ("+(data.wa7||0)+" esta semana)"}).catch(()=>st.remove());
+  const est=mk("div","est");[["disponible","Disponible"],["reservado","Reservado"],["cerrado",cerr(p)]].forEach(([v,t])=>{const sg=mk("button","seg"+(p.estado===v?" on":""),t);sg.type="button";sg.onclick=()=>cambiar(p,v);est.append(sg)});
   const b=mk("div","mine"),e=mk("button","btn ghost","Editar"),x=mk("button","btn red","Eliminar");e.type=x.type="button";
-  e.onclick=()=>{map.closePopup();openForm(p)};x.onclick=()=>borrar(p,x);b.append(e,x);d.append(b)}
- else{const rp=mk("a","rep","Reportar esta publicación");
+  e.onclick=()=>{map.closePopup();openForm(p)};x.onclick=()=>borrar(p,x);b.append(e,x);d.append(st,mk("div","lab","Estado del aviso"),est,b)}
+ else{track(p.id,"vista");const rp=mk("a","rep","Reportar esta publicación");
   rp.href="mailto:"+EMP.mail+"?subject="+encodeURIComponent("Reporte de publicación #"+p.id+" (Ladrillo Hub)")+"&body="+encodeURIComponent("Motivo del reporte (describí qué contenido es ilícito, falso o vulnera tus derechos):\n\n\nTu nombre y contacto:\n");d.append(rp)}
  const ph=(p.fotos||[]).filter(u=>/^https:\/\//.test(u));
  if(ph.length){let k=0;const g=mk("div","gal"),im=new Image();im.alt="Foto de la propiedad";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=ph[0];g.append(im);
@@ -222,6 +251,17 @@ function popup(p){
   d.prepend(g)}
  return d}
 
+// estadísticas anónimas: una vista y un toque de WhatsApp por aviso y por sesión
+const seen=new Set();
+function track(id,t){const k=id+t;if(seen.has(k))return;seen.add(k);try{Promise.resolve(sb.rpc("registrar_evento",{p_pin:id,p_tipo:t})).catch(()=>{})}catch(e){}}
+async function compartir(p,btn){const url=location.origin+location.pathname+"?p="+p.id,txt=(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")+" · "+pr(p)+" · Ladrillo Hub";
+ if(navigator.share){try{await navigator.share({title:"Ladrillo Hub",text:txt,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(txt+"\n"+url);btn.textContent="¡Link copiado!";setTimeout(()=>{btn.textContent="Compartir este aviso"},2500)}catch(e){prompt("Copiá este link:",url)}}
+async function cambiar(p,v){if(v===p.estado)return;
+ if(v==="cerrado"&&!confirm("Este aviso dejará de mostrarse en el mapa para el resto de las personas (solo lo vas a ver vos). Podés reactivarlo cuando quieras."))return;
+ const r=await sb.from("pins").update({estado:v}).eq("id",p.id).select("id");
+ if(r.error||!(r.data||[]).length){alert("No se pudo cambiar el estado. ¿Corriste la migración SQL de estado y estadísticas?");return}
+ map.closePopup();last="";load()}
 // borra las fotos del storage (solo las del propio usuario; si falla, no pasa nada)
 function quitarFotos(urls){if(!user)return;
  const ps=(urls||[]).map(u=>{const i=String(u).indexOf("/fotos/");return i<0?"":decodeURIComponent(String(u).slice(i+7).split("?")[0])}).filter(x=>x.startsWith(user.id+"/"));
@@ -248,8 +288,8 @@ function paint(){const b=$("#login");b.textContent="";
   b.append(mk("span",0,String(nm).split(" ")[0]),mk("span","mut","Salir"));b.setAttribute("aria-label","Cerrar sesión")}
  else{b.insertAdjacentHTML("beforeend",G);b.append(mk("span","t-long","Ingresar con Google"),mk("span","t-short","Ingresar"));b.setAttribute("aria-label","Ingresar con Google")}}
 $("#login").onclick=()=>user?sb.auth.signOut():login();
-sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;paint();loadMine()});
-sb.auth.onAuthStateChange((_e,s)=>{const n=s?s.user:null,ch=(n&&n.id)!==(user&&user.id);user=n;paint();if(ch)loadMine()});
+sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;paint();if(user){last="";load()}});
+sb.auth.onAuthStateChange((_e,s)=>{const n=s?s.user:null,ch=(n&&n.id)!==(user&&user.id);user=n;paint();if(ch){last="";load()}});
 
 // ===== paneles =====
 function closePanel(){if(panel){panel.remove();panel=null}placing=false;if(dm){map.removeLayer(dm);dm=null}draft=null}
@@ -348,7 +388,7 @@ Solo pueden publicar personas mayores de 18 años con capacidad legal para contr
 ## 4. Qué es y qué no es el Sitio
 El Sitio es una plataforma gratuita de exhibición de avisos que permite ubicar inmuebles en un mapa y contactar directamente al anunciante por WhatsApp. El Titular actúa únicamente como proveedor de alojamiento y exhibición de contenidos de terceros. NO es corredor inmobiliario, martillero ni inmobiliaria; no intermedia, no cobra comisiones, no participa en visitas, negociaciones, reservas, pagos, señas, firmas ni escrituras, y no es parte de ningún contrato celebrado entre usuarios. No verifica la identidad de los usuarios, la titularidad o el estado de dominio de los inmuebles, ni la veracidad, exactitud, vigencia o disponibilidad de los avisos, precios, medidas o fotografías. Las operaciones se realizan bajo exclusiva responsabilidad de las partes. Recomendamos verificar la identidad de la contraparte, solicitar el informe de dominio al Registro de la Propiedad Inmueble y no entregar dinero sin comprobar la operación.
 ## 5. Obligaciones de quien publica
-Al publicar declarás y te comprometés a que: (a) la información es veraz, completa y actualizada; (b) sos titular del inmueble o contás con autorización expresa y suficiente del titular o con la habilitación legal necesaria para ofrecerlo; si actuás como inmobiliaria o corredor, contás con las habilitaciones exigidas por la normativa aplicable; (c) los datos personales que publicás son tuyos o tenés el consentimiento de su titular; (d) sos titular de los derechos sobre las fotografías y textos, y no incluís personas identificables, datos personales de terceros, documentos ni información confidencial sin su consentimiento (derecho a la imagen, art. 53 del Código Civil y Comercial; Ley 11.723); (e) el inmueble está ubicado en la Ciudad Autónoma de Buenos Aires; (f) eliminarás o actualizarás el aviso cuando el inmueble deje de estar disponible o cambien sus condiciones; (g) cumplirás la normativa aplicable a la operación publicada.
+Al publicar declarás y te comprometés a que: (a) la información es veraz, completa y actualizada; (b) sos titular del inmueble o contás con autorización expresa y suficiente del titular o con la habilitación legal necesaria para ofrecerlo; si actuás como inmobiliaria o corredor, contás con las habilitaciones exigidas por la normativa aplicable; (c) los datos personales que publicás son tuyos o tenés el consentimiento de su titular; (d) sos titular de los derechos sobre las fotografías y textos, y no incluís personas identificables, datos personales de terceros, documentos ni información confidencial sin su consentimiento (derecho a la imagen, art. 53 del Código Civil y Comercial; Ley 11.723); (e) el inmueble está ubicado en la Ciudad Autónoma de Buenos Aires; (f) eliminarás, marcarás como reservado o cerrado, o actualizarás el aviso cuando el inmueble deje de estar disponible o cambien sus condiciones; (g) cumplirás la normativa aplicable a la operación publicada.
 Está prohibido: publicar avisos falsos, engañosos, duplicados o con fines de estafa; contenido discriminatorio (Ley 23.592), ilegal, difamatorio, injurioso, sexual u ofensivo; infringir derechos de terceros; publicar spam, publicidad ajena a inmuebles o enlaces externos; usar bots, scraping o cualquier recolección automatizada; intentar vulnerar la seguridad del Sitio; y suplantar identidades.
 ## 6. Uso de los datos de contacto de los anunciantes
 Quien acceda a los datos de contacto publicados solo puede utilizarlos para consultar por el inmueble. Está prohibido copiarlos masivamente, almacenarlos en bases de datos, cederlos, usarlos para publicidad, spam, ofertas comerciales ajenas al aviso, hostigamiento o cualquier fin distinto, conforme la Ley 25.326 y demás normas aplicables.
@@ -377,9 +417,9 @@ Si alguna cláusula fuera declarada nula o inaplicable, las restantes mantendrá
 ## 1. Responsable
 El responsable del tratamiento es ${EMP.nombre}, CUIT/CUIL ${EMP.cuit}, domicilio en ${EMP.dom}, contacto ${EMP.mail}. Esta política se rige por la Ley 25.326 de Protección de los Datos Personales, su decreto reglamentario 1558/2001 y normas concordantes.
 ## 2. Datos que tratamos
-(a) Datos de tu cuenta de Google: nombre, correo electrónico, foto de perfil e identificador de usuario. (b) Datos del aviso: nombre, número de celular/WhatsApp, descripción, precio, características, fotografías y la ubicación (coordenadas) del inmueble, que vos cargás. (c) Ubicación GPS de tu dispositivo, solo si presionás "Usar mi GPS", para colocar el pin; no la guardamos aparte de las coordenadas que decidas publicar. (d) Datos técnicos (IP, navegador, registros) que generan los proveedores de infraestructura. (e) La versión de los Términos aceptada y la fecha y hora de aceptación.
+(a) Datos de tu cuenta de Google: nombre, correo electrónico, foto de perfil e identificador de usuario. (b) Datos del aviso: nombre, número de celular/WhatsApp, descripción, precio, características, fotografías y la ubicación (coordenadas) del inmueble, que vos cargás. (c) Ubicación GPS de tu dispositivo, solo si presionás "Usar mi GPS", para colocar el pin; no la guardamos aparte de las coordenadas que decidas publicar. (d) Datos técnicos (IP, navegador, registros) que generan los proveedores de infraestructura. (e) La versión de los Términos aceptada y la fecha y hora de aceptación. (f) Estadísticas anónimas de cada aviso: cuántas veces se abre y cuántas veces se toca el botón de WhatsApp. No se asocian a una persona identificable y solo las ve quien publicó el aviso.
 ## 3. Finalidades
-Crear y administrar tu cuenta; publicar y mostrar tu aviso en el mapa; permitir que interesados te contacten; permitirte editar o eliminar tus avisos; prevenir fraudes y abusos, garantizar la seguridad y atender reportes y reclamos; conservar prueba de tu aceptación; y cumplir obligaciones legales o requerimientos de autoridades. No vendemos tus datos ni los usamos para publicidad de terceros.
+Crear y administrar tu cuenta; publicar y mostrar tu aviso en el mapa; permitir que interesados te contacten; permitirte editar, eliminar y ver estadísticas de tus avisos; prevenir fraudes y abusos, garantizar la seguridad y atender reportes y reclamos; conservar prueba de tu aceptación; y cumplir obligaciones legales o requerimientos de autoridades. No vendemos tus datos ni los usamos para publicidad de terceros.
 ## 4. Consentimiento
 Tratamos tus datos con tu consentimiento libre, expreso e informado (art. 5, Ley 25.326), que otorgás al marcar las casillas al publicar. Podés revocarlo en cualquier momento eliminando tu aviso o escribiendo a ${EMP.mail}, sin efectos retroactivos.
 ## 5. Datos que se hacen públicos
