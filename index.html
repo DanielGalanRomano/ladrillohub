@@ -64,7 +64,7 @@ header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,3
 .specs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .specs span{background:var(--gray);border-radius:999px;padding:4px 11px;font:600 13px var(--f)}
 .specs .am{background:transparent;border:1px solid var(--line)}
-.own{display:flex;align-items:center;gap:12px;padding:16px 0 18px}
+.own{display:flex;align-items:center;gap:12px;padding:12px 0 14px}
 .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 19px var(--f)}
 .own b{display:block;font:600 16px/1.2 var(--f)}
 .own span{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
@@ -74,16 +74,21 @@ header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,3
 .rep{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:0;padding:14px 0 2px;color:var(--mut);font:500 14px var(--f);cursor:pointer;text-decoration:none}
 .rep:hover{color:#c13515}.rep:disabled{opacity:.6;cursor:default}
 .mine{display:flex;gap:8px;margin-top:10px}.mine .btn{flex:1;height:42px;padding:0 12px;font-size:14px}
-.rep+.rep{padding-top:6px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts>*{flex:1;display:flex;align-items:center;justify-content:center;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 13px var(--f);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.acts>*:hover{border-color:var(--ink)}
+.acts a{color:var(--mut)}.acts a:hover{color:#c13515;border-color:#c13515}
+.acts .gest{background:var(--ink);border-color:var(--ink);color:#fff}
 .pp .lab{margin:12px 0 6px}
 .stb{display:inline-block;border-radius:999px;padding:4px 11px;font:700 12px var(--f);margin:0 6px 10px 0;background:#fff4e5;color:#9a5b00}.stb.off{background:#eee;color:#555}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .stat{background:var(--gray);border-radius:14px;padding:8px 12px}.stat b{display:block;font:800 20px/1.1 var(--f)}.stat span{font-size:12px;color:var(--mut);line-height:1.25;display:block}
 .est{display:flex;gap:6px}
+.est+.sub{margin-top:8px}
 .seg{flex:1;height:34px;padding:0 6px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font:600 12.5px var(--f);cursor:pointer}.seg.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .desc{white-space:pre-wrap;word-break:break-word;margin:14px 0 0;padding-bottom:4px;font-size:16px;line-height:1.5}
 .stack{display:grid;gap:10px}
-.gal{position:relative;margin:-26px -24px 14px;height:190px;background:var(--gray)}
+.gal{position:relative;margin:-26px -24px 14px;height:170px;background:var(--gray)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gb{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px;line-height:1;cursor:pointer}
 .gb.n{left:auto;right:10px}
@@ -141,7 +146,8 @@ header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,3
  .gal{margin:-14px -16px 10px;height:130px}
  .price{font-size:25px;padding-right:26px}
  .specs{margin-top:8px}.specs span{font-size:12px;padding:3px 9px}
- .desc{font-size:14px;line-height:1.4;margin-top:6px;padding-bottom:0;max-height:4.4em;overflow:auto}
+ .desc{font-size:14px;line-height:1.4;margin-top:6px;padding-bottom:0}
+ .acts{margin-top:8px}.acts>*{height:34px;font-size:12.5px}
  .own{padding:10px 0 12px;gap:10px}
  .av{width:32px;height:32px;font-size:14px}
  .own b{font-size:14px}.own span{font-size:12px}
@@ -198,7 +204,7 @@ const vis=()=>pins.filter(p=>p.price>=pmin&&p.price<=pmax&&(!f.op.length||f.op.i
 const badge=()=>{const n=f.op.length+f.tipo.length+(f.amb?1:0)+f.am.length;$("#fbtn .cn").textContent=n||""};
 function draw(){layer.clearLayers();markers=new Map();
  vis().forEach(p=>{const cls=p.estado==="reservado"?"res":p.estado==="cerrado"?"off":"",pre=p.estado==="reservado"?"Reservado · ":p.estado==="cerrado"?cerr(p)+" · ":"";
-  const m=L.marker([p.lat,p.lon],{icon:icon(cls,(TIPO[p.tipo]||"Depto")+" · "+pr(p),pre+p.name)}).addTo(layer).bindPopup(()=>popup(p),{autoPanPadding:[30,80],maxHeight:Math.max(280,innerHeight-190)});
+  const m=L.marker([p.lat,p.lon],{icon:icon(cls,(TIPO[p.tipo]||"Depto")+" · "+pr(p),pre+p.name)}).addTo(layer).bindPopup(()=>popup(p),{autoPanPadding:[30,80]});
   markers.set(p.id,m)})}
 function openDeep(){if(!deep)return;const m=markers.get(deep);if(!m)return;deep="";map.setView(m.getLatLng(),17);m.openPopup()}
 const COLS="id,name,phone,price,descr,lat,lon,operacion,tipo,ambientes,banios,m2,amenities,es_inmobiliaria,fotos";
@@ -234,17 +240,11 @@ function popup(p){
  d.append(mk("span","ptag",(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")),mk("div","price",pr(p)));
  if(sp2.children.length)d.append(sp2);
  d.append(mk("div","desc",p.descr),own,a);
- const shb=mk("button","rep","Compartir este aviso");shb.type="button";shb.onclick=()=>compartir(p,shb);d.append(shb);
- if(mine.has(p.id)){
-  const st=mk("div","stats"),sv=mk("b",0,"–"),sw=mk("b",0,"–"),l1=mk("span",0,"vistas"),l2=mk("span",0,"toques en WhatsApp"),c1=mk("div","stat"),c2=mk("div","stat");
-  c1.append(sv,l1);c2.append(sw,l2);st.append(c1,c2);
-  Promise.resolve(sb.rpc("pin_stats",{p_pin:p.id})).then(({data,error})=>{if(error||!data){st.remove();return}
-   sv.textContent=data.vistas||0;sw.textContent=data.wa||0;l1.textContent="vistas ("+(data.vistas7||0)+" esta semana)";l2.textContent="toques en WhatsApp ("+(data.wa7||0)+" esta semana)"}).catch(()=>st.remove());
-  const est=mk("div","est");[["disponible","Disponible"],["reservado","Reservado"],["cerrado",cerr(p)]].forEach(([v,t])=>{const sg=mk("button","seg"+(p.estado===v?" on":""),t);sg.type="button";sg.onclick=()=>cambiar(p,v);est.append(sg)});
-  const b=mk("div","mine"),e=mk("button","btn ghost","Editar"),x=mk("button","btn red","Eliminar");e.type=x.type="button";
-  e.onclick=()=>{map.closePopup();openForm(p)};x.onclick=()=>borrar(p,x);b.append(e,x);d.append(st,mk("div","lab","Estado del aviso"),est,b)}
- else{track(p.id,"vista");const rp=mk("a","rep","Reportar esta publicación");
-  rp.href="mailto:"+EMP.mail+"?subject="+encodeURIComponent("Reporte de publicación #"+p.id+" (Ladrillo Hub)")+"&body="+encodeURIComponent("Motivo del reporte (describí qué contenido es ilícito, falso o vulnera tus derechos):\n\n\nTu nombre y contacto:\n");d.append(rp)}
+ const acts=mk("div","acts"),shb=mk("button",0,"Compartir");shb.type="button";shb.onclick=()=>compartir(p,shb);acts.append(shb);
+ if(mine.has(p.id)){const g=mk("button","gest","Gestionar mi aviso");g.type="button";g.onclick=()=>{map.closePopup();gestionar(p)};acts.append(g)}
+ else{track(p.id,"vista");const rp=mk("a",0,"Reportar");
+  rp.href="mailto:"+EMP.mail+"?subject="+encodeURIComponent("Reporte de publicación #"+p.id+" (Ladrillo Hub)")+"&body="+encodeURIComponent("Motivo del reporte (describí qué contenido es ilícito, falso o vulnera tus derechos):\n\n\nTu nombre y contacto:\n");acts.append(rp)}
+ d.append(acts);
  const ph=(p.fotos||[]).filter(u=>/^https:\/\//.test(u));
  if(ph.length){let k=0;const g=mk("div","gal"),im=new Image();im.alt="Foto de la propiedad";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=ph[0];g.append(im);
   if(ph.length>1){const c=mk("span","gc","1/"+ph.length),go=n=>{k=(k+n+ph.length)%ph.length;im.src=ph[k];c.textContent=(k+1)+"/"+ph.length},b1=mk("button","gb","‹"),b2=mk("button","gb n","›");b1.setAttribute("aria-label","Foto anterior");b2.setAttribute("aria-label","Foto siguiente");b1.onclick=()=>go(-1);b2.onclick=()=>go(1);g.append(b1,b2,c)}
@@ -256,12 +256,23 @@ const seen=new Set();
 function track(id,t){const k=id+t;if(seen.has(k))return;seen.add(k);try{Promise.resolve(sb.rpc("registrar_evento",{p_pin:id,p_tipo:t})).catch(()=>{})}catch(e){}}
 async function compartir(p,btn){const url=location.origin+location.pathname+"?p="+p.id,txt=(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")+" · "+pr(p)+" · Ladrillo Hub";
  if(navigator.share){try{await navigator.share({title:"Ladrillo Hub",text:txt,url});return}catch(e){if(e&&e.name==="AbortError")return}}
- try{await navigator.clipboard.writeText(txt+"\n"+url);btn.textContent="¡Link copiado!";setTimeout(()=>{btn.textContent="Compartir este aviso"},2500)}catch(e){prompt("Copiá este link:",url)}}
+ try{await navigator.clipboard.writeText(txt+"\n"+url);btn.textContent="¡Link copiado!";setTimeout(()=>{btn.textContent="Compartir"},2500)}catch(e){prompt("Copiá este link:",url)}}
 async function cambiar(p,v){if(v===p.estado)return;
  if(v==="cerrado"&&!confirm("Este aviso dejará de mostrarse en el mapa para el resto de las personas (solo lo vas a ver vos). Podés reactivarlo cuando quieras."))return;
  const r=await sb.from("pins").update({estado:v}).eq("id",p.id).select("id");
  if(r.error||!(r.data||[]).length){alert("No se pudo cambiar el estado. ¿Corriste la migración SQL de estado y estadísticas?");return}
- map.closePopup();last="";load()}
+ p.estado=v;last="";load();gestionar(p)}
+// panel "Mi publicación": estadísticas, estado, editar y eliminar
+function gestionar(p){const s=shell("Mi publicación");
+ s.append(mk("p","sub",(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")+" · "+pr(p)));
+ const st=mk("div","stats"),sv=mk("b",0,"–"),sw=mk("b",0,"–"),l1=mk("span",0,"vistas"),l2=mk("span",0,"toques en WhatsApp"),c1=mk("div","stat"),c2=mk("div","stat");
+ c1.append(sv,l1);c2.append(sw,l2);st.append(c1,c2);
+ Promise.resolve(sb.rpc("pin_stats",{p_pin:p.id})).then(({data,error})=>{if(error||!data){st.remove();return}
+  sv.textContent=data.vistas||0;sw.textContent=data.wa||0;l1.textContent="vistas ("+(data.vistas7||0)+" esta semana)";l2.textContent="toques en WhatsApp ("+(data.wa7||0)+" esta semana)"}).catch(()=>st.remove());
+ const est=mk("div","est");[["disponible","Disponible"],["reservado","Reservado"],["cerrado",cerr(p)]].forEach(([v,t])=>{const sg=mk("button","seg"+(p.estado===v?" on":""),t);sg.type="button";sg.onclick=()=>cambiar(p,v);est.append(sg)});
+ const e=mk("button","btn ghost blk","Editar publicación"),x=mk("button","btn red blk","Eliminar publicación");e.type=x.type="button";e.style.marginTop="22px";x.style.marginTop="10px";
+ e.onclick=()=>openForm(p);x.onclick=()=>borrar(p,x);
+ s.append(st,mk("div","lab","Estado del aviso"),est,mk("p","sub","Reservado se marca en naranja en el mapa. "+cerr(p)+" oculta el aviso para el público: solo lo ves vos y podés reactivarlo."),e,x)}
 // borra las fotos del storage (solo las del propio usuario; si falla, no pasa nada)
 function quitarFotos(urls){if(!user)return;
  const ps=(urls||[]).map(u=>{const i=String(u).indexOf("/fotos/");return i<0?"":decodeURIComponent(String(u).slice(i+7).split("?")[0])}).filter(x=>x.startsWith(user.id+"/"));
@@ -271,7 +282,7 @@ async function borrar(p,btn){
  btn.disabled=true;
  const r=await sb.from("pins").delete().eq("id",p.id).select("id");
  if(r.error||!(r.data||[]).length){btn.disabled=false;alert("No se pudo eliminar. Probá de nuevo o revisá que hayas corrido la migración SQL.");return}
- quitarFotos(p.fotos);mine.delete(p.id);map.closePopup();last="";load()}
+ quitarFotos(p.fotos);mine.delete(p.id);map.closePopup();closePanel();last="";load()}
 
 const STEPS=[50,75,100,125,150,175,200,250,300,350,400,450,500,600,700,800,900,1000].map(k=>k*1000);
 const opts=(sel,first)=>{sel.append(new Option(first,""));STEPS.forEach(v=>sel.append(new Option(v>=1e6?"USD 1.000.000":fmt(v),v)))};
