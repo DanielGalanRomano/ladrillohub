@@ -3,246 +3,580 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Propiedades en venta · Ladrillo Hub</title>
+<meta name="description" content="Ladrillo Hub, red de agentes inmobiliarios. Encontrá el match para tu cliente.">
+<title>Ladrillo Hub — Red de agentes inmobiliarios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--f:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fff;--card:#fff;--ink:#222;--mut:#6a6a6a;--line:#ddd;--line2:#8a8a8a;--soft:#f7f7f7;--gray:#f2f2f2;--grad:linear-gradient(to right,#e61e4d,#e31c5f 50%,#d70466);--sh:0 6px 16px rgba(0,0,0,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
-*,*:before,*:after{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
-a{color:inherit}button,input,select{font:inherit;color:inherit}
+:root{--f:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fff;--card:#fff;--ink:#222;--mut:#6a6a6a;--line:#ddd;--line2:#8a8a8a;--soft:#f7f7f7;--gray:#f2f2f2;--grad:linear-gradient(to right,#e61e4d 0%,#e31c5f 50%,#d70466 100%);--sh:0 0 0 1px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.14);color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.w{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
-.hw{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e31c5f;font:800 20px/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
-.logo svg{width:32px;height:32px}.logo span{color:var(--ink)}.logo span b{color:#e31c5f}
-.hr{display:flex;gap:8px}
-.pill{white-space:nowrap;display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;background:transparent;font:600 14px var(--f);text-decoration:none}
-.pill:hover{background:var(--soft)}.pill.waP{background:#1fa855;color:#fff}.pill.waP:hover{background:#188a45}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--grad);color:#fff;font:600 15px var(--f);cursor:pointer;text-decoration:none}
-.btn.wa{background:#1fa855}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.sm{height:38px;padding:0 16px;font-size:14px}
-.top{padding:32px 0 8px}
-h1{font-size:clamp(28px,4.2vw,40px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.03em}
-.lead{color:var(--mut);margin:0}
-.lay{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin:24px 0 0}
-#fl{position:sticky;top:84px;border:1px solid var(--line);border-radius:20px;background:var(--card);max-height:calc(100vh - 100px);overflow:auto}
-#fl>summary{list-style:none;cursor:pointer;padding:16px 20px;font:700 17px var(--f);display:flex;justify-content:space-between;align-items:center}
-#fl>summary::-webkit-details-marker{display:none}
-#fl form{padding:0 20px 20px;display:grid;gap:14px}
-.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;margin:0;border:0;padding:0;min-width:0}
-.fld input,.fld select{height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:#fff;font:400 15px var(--f);width:100%}
-.fld input:focus,.fld select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chk{display:flex;align-items:center;gap:8px;font:500 14px var(--f);cursor:pointer}
-.chk input{accent-color:#e31c5f;width:16px;height:16px;margin:0}
-.grp{display:grid;gap:8px}.grp>b{font-size:13px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.bar select{height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:#fff;font:500 14px var(--f)}
-#cnt{font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);transition:box-shadow .2s}
-.card:hover{box-shadow:var(--sh)}
-.im{position:relative;aspect-ratio:4/3;background:var(--gray)}
-.im img{width:100%;height:100%;object-fit:cover;display:block}
-.tg{position:absolute;left:10px;top:10px;background:var(--card);border-radius:999px;padding:4px 10px;font:600 12px var(--f);box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pr{font:800 24px/1.1 var(--f);letter-spacing:-.02em}
-.pr small{font:500 13px var(--f);color:var(--mut);letter-spacing:0}
-.ti{font:600 16px/1.3 var(--f);margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lo{color:var(--mut);font-size:14px}
-.ft{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0 10px}
-.ft span{white-space:nowrap}
-.cb .acts{display:flex;gap:8px;margin-top:auto}.cb .acts .btn{flex:1}.im{display:block}.ti a{text-decoration:none}.ti a:hover{text-decoration:underline}
-.more{display:flex;justify-content:center;margin:28px 0 0}
-.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mut)}
-.empty h2{color:var(--ink);margin:0 0 6px}
-.msg{padding:14px 18px;border-radius:14px;background:var(--gray);font-size:14.5px}
-footer{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
-@media(max-width:900px){.lay{grid-template-columns:1fr}#fl{position:static;max-height:none}}
-@media(max-width:640px){.hr .pill:not(.waP){display:none}}
-.cd{display:grid;gap:6px;margin:4px 0 10px}.cdl{font:600 13px var(--f);color:var(--ink)}.cdb{display:block;height:6px;border-radius:999px;background:var(--gray);overflow:hidden}.cdb i{display:block;height:100%;border-radius:999px;background:hsl(120 78% 42%);transition:width .4s,background .4s}
+header{display:flex;align-items:center;gap:8px 10px;padding:8px clamp(12px,3vw,32px);background:var(--card);border-bottom:1px solid var(--line);z-index:1000;flex-wrap:wrap}
+.brand{margin-right:auto;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tag{margin:0;font:500 11.5px/1.2 var(--f);color:var(--mut)}
+.logo{display:flex;align-items:center;gap:8px;color:#e31c5f;font:800 18px/1 var(--f);letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+.logo svg{width:26px;height:26px}.logo span{color:var(--ink)}.logo b{color:#e31c5f}
+.flt{display:flex;align-items:stretch;height:48px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 3px 12px rgba(0,0,0,.1)}
+.sg{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 26px 0 20px;border-radius:999px;cursor:pointer;min-width:150px}
+.sg+.sg:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--line)}
+.sg:hover{background:var(--soft)}
+.sg:focus-within{background:var(--card);box-shadow:0 6px 22px rgba(0,0,0,.22);z-index:1}
+.sg:hover:before,.sg:focus-within:before,.sg:hover+.sg:before,.sg:focus-within+.sg:before{opacity:0}
+.sg span{font:700 11px/14px var(--f)}
+.sg select{border:0;background:transparent;padding:0 18px 0 0;margin:0;font:600 14px/20px var(--f);color:var(--ink);cursor:pointer;outline:0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right center}
+@media(max-width:760px){.flt{order:5;flex:1 1 100%;height:46px}.sg{flex:1;min-width:0;padding:0 22px 0 18px}}
+.t-short,.sh{display:none}
+.pill{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill:hover{border-color:var(--ink);background:var(--soft)}
+.pill svg{width:18px;height:18px}.pill .ua{width:22px;height:22px;border-radius:50%;object-fit:cover;background:var(--gray)}.pill .mut{font-size:13px;font-weight:500;color:var(--mut)}
+.cn{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/20px var(--f);text-align:center}.cn:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--grad);color:#fff;font:600 16px var(--f);cursor:pointer;text-decoration:none}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+.btn.sm{flex:none;height:36px;padding:0 16px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.ghost:hover{background:var(--gray)}
+.btn.wa{background:#1fa855}.btn.red{background:transparent;color:#c13515;border:1px solid #c13515}
+.btn.blk{width:100%}
+#map{flex:1;z-index:1;background:var(--gray)}
+.legal{position:fixed;z-index:900;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:28px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 1px 5px rgba(0,0,0,.3);font:600 12px var(--f);color:var(--ink);cursor:pointer}
+.legal:hover{background:var(--ink);color:#fff}
+.pinw{background:none;border:0}
+.pin{position:absolute;transform:translate(-50%,calc(-100% - 6px));white-space:nowrap;background:var(--card);border-radius:999px;padding:7px 12px;font:700 14px var(--f);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;line-height:1.1}
+.pin small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.pin:hover{background:var(--ink);color:#fff}.pin:hover small{color:#ddd}
+.pin.d{background:var(--grad);color:#fff}
+.pin.res{background:#fff4e5;color:#9a5b00;box-shadow:0 0 0 2px #f5a524,0 2px 8px rgba(0,0,0,.3)}.pin.res small{color:#9a5b00}
+.pin.res:hover{background:#9a5b00;color:#fff}.pin.res:hover small{color:#fde7c4}
+.pin.off{opacity:.6;filter:grayscale(1)}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.specs span{background:var(--gray);border-radius:999px;padding:4px 11px;font:600 13px var(--f)}
+.specs .am{background:transparent;border:1px solid var(--line)}
+.own{display:flex;align-items:center;gap:12px;padding:12px 0 14px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 19px var(--f)}
+.own b{display:block;font:600 16px/1.2 var(--f)}
+.own span{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+.own span i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--grad)}
+.mine{display:flex;gap:8px;margin-top:10px}.mine .btn{flex:1;height:42px;padding:0 12px;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts>*{flex:1;display:flex;align-items:center;justify-content:center;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 13px var(--f);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.acts>*:hover{border-color:var(--ink)}
+.acts a{color:var(--mut)}.acts a:hover{color:#c13515;border-color:#c13515}
+.acts .gest{background:var(--ink);border-color:var(--ink);color:#fff}
+.stb{display:inline-block;border-radius:999px;padding:4px 11px;font:700 12px var(--f);margin:0 6px 10px 0;background:#fff4e5;color:#9a5b00}.stb.off{background:#eee;color:#555}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:var(--gray);border-radius:14px;padding:8px 12px}.stat b{display:block;font:800 20px/1.1 var(--f)}.stat span{font-size:12px;color:var(--mut);line-height:1.25;display:block}
+.est{display:flex;gap:6px}
+.est+.sub{margin-top:8px}
+.seg{flex:1;height:34px;padding:0 6px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font:600 12.5px var(--f);cursor:pointer}.seg.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gb{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px;line-height:1;cursor:pointer}
+.gb.n{left:auto;right:10px}
+.gc{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 9px;font:600 12px var(--f)}
+
+/* ===== ficha de propiedad ===== */
+.dgal{position:relative;margin:-16px -22px 12px;height:240px;background:var(--gray)}
+.dgal img{width:100%;height:100%;object-fit:cover;display:block}
+.dth{display:flex;gap:6px;overflow-x:auto;margin:0 -22px 16px;padding:2px 22px}
+.dth button{flex:none;width:60px;height:60px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--gray);cursor:pointer;opacity:.65}
+.dth button.on{border-color:var(--ink);opacity:1}
+.dth img{width:100%;height:100%;object-fit:cover;display:block}
+.dnf{display:grid;place-items:center;height:110px;margin:-16px -22px 16px;background:var(--gray);color:var(--mut);font:600 14px var(--f)}
+.dprice{font:800 34px/1.05 var(--f);letter-spacing:-.03em}
+.dsub{color:var(--mut);font-size:14px;margin:6px 0 16px}
+.dsec{margin:22px 0 8px;font:700 16px var(--f)}
+.ddesc{margin:0;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.55}
+.dpub{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:22px 0 0}
+
+/* ===== panel lateral / inferior: cabecera fija con botón cerrar siempre visible ===== */
+.sheet{position:fixed;z-index:1100;left:0;right:0;bottom:0;max-height:78%;max-height:78dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);border-radius:24px 24px 0 0;box-shadow:var(--sh)}
+@media(min-width:760px){.sheet{left:20px;top:88px;bottom:20px;right:auto;width:400px;max-height:none;border-radius:24px}}
+.shh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 22px;border-bottom:1px solid var(--line);background:var(--card)}
+.shh h2{margin:0;font:700 22px var(--f);letter-spacing:-.02em}
+.shb{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--gray);font-size:22px;line-height:1;cursor:pointer}
+.x:hover{background:var(--line)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.grp{border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.grp label{display:block;padding:10px 16px 8px;border-top:1px solid var(--line2)}.grp label:first-child{border-top:0}
+.grp span{display:block;font:700 11px var(--f);letter-spacing:.04em;text-transform:uppercase}
+.grp input,.grp textarea{width:100%;border:0;padding:2px 0 0;background:transparent;font-size:16px;outline:0}
+.grp textarea{min-height:84px;resize:none}
+.cnt{text-align:right;font-size:12px;color:var(--mut);margin:-6px 4px 10px}
+.msg{font-size:14px;color:var(--mut);margin:10px 0}.err{color:#c13515;font-weight:600}
+.row{display:flex;gap:8px;margin-bottom:10px}.row>*{flex:1}
+.lab{margin:16px 0 8px;font:700 11px var(--f);letter-spacing:.04em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:block;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;font:600 14px var(--f);background:var(--card)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.thumbs:empty{display:none}
+.th{position:relative;width:64px;height:64px}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:10px;background:var(--gray)}
+.th button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:13px;line-height:1.4;cursor:pointer}
+.ck input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#e31c5f}
+.lk{background:none;border:0;padding:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;color:var(--ink)}
+
+/* ===== ventana legal ===== */
+.ov{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.5)}
+.dlg{display:flex;flex-direction:column;width:min(720px,100%);max-height:100%;background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
+.dlg .db{flex:1;min-height:0;overflow:auto;padding:6px 24px 24px;font-size:14px;line-height:1.55}
+.dlg h3{margin:22px 0 6px;font:800 18px var(--f);letter-spacing:-.01em}
+.dlg h4{margin:16px 0 4px;font:700 14.5px var(--f)}
+.dlg p{margin:0 0 8px;white-space:pre-wrap}
+.pc{margin-bottom:10px}.pc b{font:700 15px/1.3 var(--f)}.pc span{margin-top:3px}.pc .btn{margin-top:8px;width:100%}.pc .btn+.btn{margin-top:6px}
+@media(max-width:760px){
+ .brand{margin-right:0;flex:1 1 0}
+ .tag{font-size:10px;white-space:normal}
+ .t-long,.lg{display:none}.t-short,.sh{display:inline}
+ .pill{padding:0 10px;font-size:12px}.pill svg{width:16px;height:16px}
+ .btn.sm{padding:0 12px;font-size:12.5px}
+ .specs span{font-size:12px;padding:3px 9px}
+ .acts>*{height:36px;font-size:12.5px}
+ .stat b{font-size:17px}.stat span{font-size:11px}.seg{height:32px;font-size:12px}
+ .dgal{height:200px}
+ .dprice{font-size:28px}
+}
 </style>
 </head>
 <body>
-<header class="hd"><div class="w"><div class="hw">
- <a class="logo" href="index.html" aria-label="Ladrillo Hub, inicio">
-  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M3 13h26M3 19h26M11 7v6M21 7v6M16 13v6M8 19v6M24 19v6"/></svg>
-  <span>Ladrillo<b>Hub</b></span></a>
- <div class="hr">
-  <a class="pill" href="index.html">Inicio</a>
-  <a class="pill" href="publicar.html">Publicar mi propiedad</a>
-  <a class="pill waP" data-wa="Hola, quiero hacer una consulta sobre Ladrillo Hub." target="_blank" rel="noopener">WhatsApp</a>
- </div>
-</div></div></header>
+<header>
+ <div class="brand"><a class="logo" href="./" aria-label="Ladrillo Hub"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M3 13h26M3 19h26M11 7v6M21 7v6M16 13v6M8 19v6M24 19v6"/></svg><span>Ladrillo<b>Hub</b></span></a><p class="tag">Red de agentes inmobiliarios · Encontrá el match para tu cliente</p></div>
+ <div class="flt"><label class="sg"><span>Precio desde</span><select id="pmin"></select></label><label class="sg"><span>Precio hasta</span><select id="pmax"></select></label></div>
+ <button class="pill" id="fbtn" aria-label="Filtros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Filtros</span><span class="cn"></span></button>
+ <button class="pill" id="red"><span class="lg">Red de agentes</span><span class="sh">Red</span></button>
+ <button class="pill" id="login"></button>
+ <button class="btn sm" id="add"><span class="lg">Publicar propiedad</span><span class="sh">Publicar</span></button>
+</header>
+<div id="map"></div>
+<button class="legal" id="legalb" type="button">Términos y privacidad</button>
 
-<main class="w">
-<div class="top"><h1>Propiedades en venta</h1><p class="lead">Avisos de dueños directos. Contactalos por WhatsApp, sin intermediarios.</p></div>
-<div class="lay">
- <details id="fl" open>
-  <summary>Filtros <button type="button" class="btn ghost sm" id="clr">Limpiar</button></summary>
-  <form id="ff" autocomplete="off">
-   <label class="fld">Tipo de venta<select name="tipo_venta"><option value="">Todas</option><option>Escritura directa</option><option>Cesión de derechos</option></select></label>
-   <label class="fld">Tipo de propiedad<select name="tipo"><option value="">Todas</option><option>Departamento</option><option>PH</option><option>Casa</option><option>Local</option><option>Otro</option></select></label>
-   <label class="fld">Barrio<select name="barrio"><option value="">Todos</option></select></label>
-   <div class="two">
-    <label class="fld">Precio mín. (USD)<input type="number" name="pmin" min="0" step="1000" inputmode="numeric"></label>
-    <label class="fld">Precio máx. (USD)<input type="number" name="pmax" min="0" step="1000" inputmode="numeric"></label>
-   </div>
-   <div class="two">
-    <label class="fld">Ambientes (mín.)<select name="amb"><option value="">Todos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
-    <label class="fld">Dormitorios (mín.)<select name="dorm"><option value="">Todos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
-   </div>
-   <div class="two">
-    <label class="fld">Baños (mín.)<select name="banos"><option value="">Todos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
-    <label class="fld">Sup. total mín. (m²)<input type="number" name="m2" min="0" inputmode="numeric"></label>
-   </div>
-   <label class="fld">Antigüedad máx. (años)<input type="number" name="antig" min="0" inputmode="numeric"></label>
-   <div class="grp"><b>Incluye</b>
-    <label class="chk"><input type="checkbox" name="cochera"> Cochera</label>
-    <label class="chk"><input type="checkbox" name="baulera"> Baulera</label>
-    <label class="chk"><input type="checkbox" name="credito"> Apta crédito hipotecario</label>
-   </div>
-   <div class="grp"><b>Amenities del edificio</b>
-    <label class="chk"><input type="checkbox" name="amen" value="SUM"> SUM</label>
-    <label class="chk"><input type="checkbox" name="amen" value="Pileta"> Pileta</label>
-    <label class="chk"><input type="checkbox" name="amen" value="Parrilla"> Parrilla</label>
-    <label class="chk"><input type="checkbox" name="amen" value="Terraza común"> Terraza común</label>
-    <label class="chk"><input type="checkbox" name="amen" value="Gimnasio"> Gimnasio</label>
-    <label class="chk"><input type="checkbox" name="amen" value="Laundry"> Laundry</label>
-    <label class="chk"><input type="checkbox" name="amen" value="Seguridad 24 hs"> Seguridad 24 hs</label>
-   </div>
-  </form>
- </details>
-
- <section aria-live="polite">
-  <div class="bar">
-   <span id="cnt">Cargando…</span>
-   <label>Ordenar: <select id="ord">
-    <option value="new">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor superficie</option></select></label>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div class="more"><button type="button" class="btn ghost" id="more" hidden>Ver más propiedades</button></div>
- </section>
-</div>
-</main>
-<footer><div class="w">Ladrillo Hub · Portal de propiedades en venta entre particulares. La publicación no garantiza una venta.</div></footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><!-- window.CFG = {url:"https://xxxx.supabase.co", key:"anon key"} -->
 <script>
-/* ============ CONFIGURACIÓN: completar antes de publicar ============ */
-const CFG = {
-  whatsapp: "5491137991082",   // número del portal, con código de país
-  supabaseUrl: "https://rnjztkswciepopttxmqr.supabase.co",             // Project Settings → API → Project URL
-  supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJuanp0a3N3Y2llcG9wdHR4bXFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1ODU2MzIsImV4cCI6MjEwODE2MTYzMn0.dL4y4RSRdWF2DY4acO1viCPl2dnTsiCXzL54imizPeM"              // Project Settings → API → anon public key
-};
-/* ==================================================================== */
-const PAGE = 12;
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const waLink = (n, t) => "https://wa.me/" + n + "?text=" + encodeURIComponent(t);
-$$("[data-wa]").forEach(a => a.href = waLink(CFG.whatsapp, a.dataset.wa));
-const ff = $("#ff"), grid = $("#grid"), cnt = $("#cnt"), more = $("#more");
+const CFG=window.CFG||{};
+const $=s=>document.querySelector(s);
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=n=>"USD "+Number(n).toLocaleString("es-AR");
+const pr=p=>fmt(p.price)+(p.operacion==="alquiler"?" /mes":"");
+const OP={venta:"venta",alquiler:"alquiler",permuta:"permuta"};
+const TIPO={depto:"Depto",ph:"PH",casa:"Casa",terreno:"Terreno"};
+const AMEN=["Balcón","Cochera","Terraza","Pileta","SUM","Parrilla","Baulera"];
+const CERR={venta:"Vendido",alquiler:"Alquilado",permuta:"Permutado"};
+const cerr=p=>CERR[p.operacion]||"Cerrado";
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
-if (innerWidth <= 900) $("#fl").open = false;
-if (!CFG.supabaseUrl || !CFG.supabaseKey) {
-  cnt.textContent = ""; grid.innerHTML = '<div class="empty"><div class="msg">Falta configurar Supabase (URL y clave anon) en este archivo.</div></div>';
-  throw new Error("Supabase sin configurar");
+/* ===== DATOS LEGALES: COMPLETAR ANTES DE PUBLICAR ===== */
+const EMP={nombre:"[NOMBRE Y APELLIDO O RAZÓN SOCIAL]",cuit:"[CUIT/CUIL]",dom:"[DOMICILIO LEGAL EN CABA]",mail:"[EMAIL DE CONTACTO]"};
+const TERMS_V="2026-11-28.3"; // cambiá esta versión cada vez que modifiques los textos legales
+
+if(!CFG.url||!CFG.key||String(CFG.url).startsWith("PEGAR")){document.body.append(Object.assign(mk("div","msg err","Falta configurar Supabase en config.js."),{style:"padding:20px"}));throw new Error("config")}
+const sb=supabase.createClient(CFG.url,CFG.key);
+let user=null,pins=[],mine=new Set(),pmin=0,pmax=Infinity,draft=null,placing=false,panel=null,dm=null,last="",mineRows=[],markers=new Map();
+let deep=new URLSearchParams(location.search).get("p")||"";if(!/^[0-9a-f-]{36}$/i.test(deep))deep="";
+let f={op:[],tipo:[],amb:0,am:[]};
+
+const map=L.map("map",{zoomControl:false}).setView([-34.6037,-58.42],12);
+L.control.zoom({position:"bottomright"}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+function icon(cls,a,b){const w=mk("div","pin"+(cls?" "+cls:""));w.append(mk("span",0,a));if(b)w.append(mk("small",0,b));return L.divIcon({className:"pinw",html:w,iconSize:[0,0]})}
+const vis=()=>pins.filter(p=>p.price>=pmin&&p.price<=pmax&&(!f.op.length||f.op.includes(p.operacion))&&(!f.tipo.length||f.tipo.includes(p.tipo))&&(p.ambientes||0)>=f.amb&&f.am.every(a=>(p.amenities||[]).includes(a)));
+const badge=()=>{const n=f.op.length+f.tipo.length+(f.amb?1:0)+f.am.length;$("#fbtn .cn").textContent=n||""};
+function draw(){layer.clearLayers();markers=new Map();
+ vis().forEach(p=>{const cls=p.estado==="reservado"?"res":p.estado==="cerrado"?"off":"",pre=p.estado==="reservado"?"Reservado · ":p.estado==="cerrado"?cerr(p)+" · ":"";
+  const m=L.marker([p.lat,p.lon],{icon:icon(cls,(TIPO[p.tipo]||"Depto")+" · "+pr(p),pre+p.name)}).addTo(layer);
+  m.on("click",()=>detalle(p));
+  markers.set(p.id,m)})}
+function openDeep(){if(!deep)return;const m=markers.get(deep);if(!m)return;const p=pins.find(x=>x.id===deep);deep="";map.setView(m.getLatLng(),17);if(p)detalle(p)}
+const COLS="id,name,phone,price,descr,lat,lon,operacion,tipo,ambientes,banios,m2,amenities,es_inmobiliaria,fotos";
+async function loadMine(){mine=new Set();mineRows=[];if(!user)return;
+ let r=await sb.from("pins").select(COLS+",estado").eq("user_id",user.id);
+ if(r.error)r=await sb.from("pins").select(COLS).eq("user_id",user.id); // todavía sin migrar estado
+ if(r.error){r=await sb.from("pins").select("id").eq("user_id",user.id);if(!r.error)(r.data||[]).forEach(x=>mine.add(x.id));return}
+ (r.data||[]).forEach(x=>{mine.add(x.id);mineRows.push(x)})}
+async function load(){
+ let r=await sb.from("pins_public_v3").select(COLS+",estado");
+ if(r.error)r=await sb.from("pins_public_v2").select(COLS); // todavía sin migrar estado/estadísticas
+ if(r.error)r=await sb.from("pins_public").select("id,name,phone,price,descr,lat,lon"); // todavía sin migrar
+ if(r.error)return;
+ if(user)await loadMine();
+ const by=new Map((r.data||[]).map(p=>[p.id,p]));mineRows.forEach(p=>by.set(p.id,p)); // el dueño ve también sus avisos cerrados
+ const arr=[...by.values()],s=JSON.stringify(arr);if(s===last)return; // evita redibujar si no hubo cambios
+ last=s;pins=arr.map(p=>({operacion:"venta",tipo:"depto",amenities:[],es_inmobiliaria:false,fotos:[],...p,estado:p.estado||"disponible"}));draw();openDeep()}
+const waNum=v=>{let d=String(v).replace(/\D/g,"").replace(/^0+/,"");if(d.length===10)d="549"+d;else if(/^54\d{10}$/.test(d))d="549"+d.slice(2);return d};
+
+// ===== ficha de la propiedad (panel lateral con todos los datos) =====
+function detalle(p){if(placing)return; // no pisar el formulario de publicar
+ const b=shell(cap(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta"));
+ // galería
+ const ph=(p.fotos||[]).filter(u=>/^https:\/\//.test(u));
+ if(ph.length){let k=0;const g=mk("div","dgal"),im=new Image(),th=mk("div","dth"),bt=[],c=mk("span","gc");
+  im.alt="Foto de la propiedad";im.referrerPolicy="no-referrer";g.append(im);
+  const go=n=>{k=(n+ph.length)%ph.length;im.src=ph[k];c.textContent=(k+1)+"/"+ph.length;bt.forEach((x,i)=>x.classList.toggle("on",i===k))};
+  if(ph.length>1){const b1=mk("button","gb","‹"),b2=mk("button","gb n","›");b1.type=b2.type="button";b1.setAttribute("aria-label","Foto anterior");b2.setAttribute("aria-label","Foto siguiente");b1.onclick=()=>go(k-1);b2.onclick=()=>go(k+1);g.append(b1,b2,c);
+   ph.forEach((u,i)=>{const x=mk("button"),t=new Image();x.type="button";x.setAttribute("aria-label","Ver foto "+(i+1));t.src=u;t.alt="";t.referrerPolicy="no-referrer";t.loading="lazy";x.append(t);x.onclick=()=>go(i);bt.push(x);th.append(x)})}
+  go(0);b.append(g);if(ph.length>1)b.append(th)}
+ else b.append(mk("div","dnf","Este aviso no tiene fotos"));
+ // estado, precio y resumen
+ if(p.estado==="reservado")b.append(mk("span","stb","Reservado"));
+ else if(p.estado==="cerrado")b.append(mk("span","stb off",cerr(p)+" · solo lo ves vos"));
+ const zn=zonaDe(p),m2=Number(p.m2)||0,pm2=m2&&p.operacion!=="alquiler"?fmt(Math.round(p.price/m2))+" por m²":"";
+ b.append(mk("div","dprice",pr(p)),mk("p","dsub",[zn&&"Zona "+zn,pm2].filter(Boolean).join(" · ")));
+ // datos principales
+ const st=mk("div","stats");st.style.marginTop="0";
+ [[cap(OP[p.operacion]||"venta"),"Operación"],[TIPO[p.tipo]||"Depto","Tipo"],p.ambientes?[p.ambientes,"Ambientes"]:null,p.banios?[p.banios,p.banios>1?"Baños":"Baño"]:null,m2?[m2+" m²","Superficie"]:null,zn?[zn,"Barrio (aprox.)"]:null].filter(Boolean).forEach(([v,l])=>{const c=mk("div","stat");c.append(mk("b",0,v),mk("span",0,l));st.append(c)});
+ b.append(st);
+ // amenities
+ if((p.amenities||[]).length){const sp=mk("div","specs");p.amenities.forEach(x=>sp.append(mk("span","am",x)));b.append(mk("div","dsec","Amenities"),sp)}
+ // descripción
+ if(p.descr)b.append(mk("div","dsec","Descripción"),mk("p","ddesc",p.descr));
+ // quién publica
+ const av=mk("div","av",String(p.name||"?").trim().charAt(0).toUpperCase()),t=mk("div"),own=mk("div","own dpub"),sp=mk("span");
+ sp.innerHTML='<i><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';sp.append(p.es_inmobiliaria?"Inmobiliaria":"Dueño directo");
+ t.append(mk("b",0,p.name),sp);own.append(av,t);b.append(own);
+ // acciones
+ const acts=mk("div","acts"),shb=mk("button",0,"Compartir");shb.type="button";shb.onclick=()=>compartir(p,shb);acts.append(shb);
+ if(mine.has(p.id)){const g=mk("button","gest","Gestionar mi aviso");g.type="button";g.onclick=()=>gestionar(p);acts.append(g)}
+ else{track(p.id,"vista");const rp=mk("a",0,"Reportar");
+  rp.href="mailto:"+EMP.mail+"?subject="+encodeURIComponent("Reporte de publicación #"+p.id+" (Ladrillo Hub)")+"&body="+encodeURIComponent("Motivo del reporte (describí qué contenido es ilícito, falso o vulnera tus derechos):\n\n\nTu nombre y contacto:\n");acts.append(rp)}
+ b.append(acts)}
+
+// estadísticas anónimas: una vista por aviso y por sesión
+const seen=new Set();
+function track(id,t){const k=id+t;if(seen.has(k))return;seen.add(k);try{Promise.resolve(sb.rpc("registrar_evento",{p_pin:id,p_tipo:t})).catch(()=>{})}catch(e){}}
+async function compartir(p,btn){const url=location.origin+location.pathname+"?p="+p.id,txt=(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")+" · "+pr(p)+" · Ladrillo Hub";
+ if(navigator.share){try{await navigator.share({title:"Ladrillo Hub",text:txt,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(txt+"\n"+url);btn.textContent="¡Link copiado!";setTimeout(()=>{btn.textContent="Compartir"},2500)}catch(e){prompt("Copiá este link:",url)}}
+async function cambiar(p,v){if(v===p.estado)return;
+ if(v==="cerrado"&&!confirm("Este aviso dejará de mostrarse en el mapa para el resto de las personas (solo lo vas a ver vos). Podés reactivarlo cuando quieras."))return;
+ const r=await sb.from("pins").update({estado:v}).eq("id",p.id).select("id");
+ if(r.error||!(r.data||[]).length){alert("No se pudo cambiar el estado. ¿Corriste la migración SQL de estado y estadísticas?");return}
+ p.estado=v;last="";load();gestionar(p)}
+// panel "Mi publicación": estadísticas, estado, editar y eliminar
+function gestionar(p){const s=shell("Mi publicación");
+ s.append(mk("p","sub",(TIPO[p.tipo]||"Depto")+" en "+(OP[p.operacion]||"venta")+" · "+pr(p)));
+ const st=mk("div","stats"),sv=mk("b",0,"–"),sw=mk("b",0,"–"),l1=mk("span",0,"vistas en total"),l2=mk("span",0,"vistas esta semana"),c1=mk("div","stat"),c2=mk("div","stat");
+ c1.append(sv,l1);c2.append(sw,l2);st.append(c1,c2);
+ Promise.resolve(sb.rpc("pin_stats",{p_pin:p.id})).then(({data,error})=>{if(error||!data){st.remove();return}
+  sv.textContent=data.vistas||0;sw.textContent=data.vistas7||0}).catch(()=>st.remove());
+ const est=mk("div","est");[["disponible","Disponible"],["reservado","Reservado"],["cerrado",cerr(p)]].forEach(([v,t])=>{const sg=mk("button","seg"+(p.estado===v?" on":""),t);sg.type="button";sg.onclick=()=>cambiar(p,v);est.append(sg)});
+ const e=mk("button","btn ghost blk","Editar publicación"),x=mk("button","btn red blk","Eliminar publicación");e.type=x.type="button";e.style.marginTop="22px";x.style.marginTop="10px";
+ e.onclick=()=>openForm(p);x.onclick=()=>borrar(p,x);
+ s.append(st,mk("div","lab","Estado del aviso"),est,mk("p","sub","Reservado se marca en naranja en el mapa. "+cerr(p)+" oculta el aviso para el público: solo lo ves vos y podés reactivarlo."),e,x)}
+// borra las fotos del storage (solo las del propio usuario; si falla, no pasa nada)
+function quitarFotos(urls){if(!user)return;
+ const ps=(urls||[]).map(u=>{const i=String(u).indexOf("/fotos/");return i<0?"":decodeURIComponent(String(u).slice(i+7).split("?")[0])}).filter(x=>x.startsWith(user.id+"/"));
+ if(ps.length)Promise.resolve(sb.storage.from("fotos").remove(ps)).catch(()=>{})}
+async function borrar(p,btn){
+ if(!confirm("¿Eliminar esta publicación? Esta acción no se puede deshacer."))return;
+ btn.disabled=true;
+ const r=await sb.from("pins").delete().eq("id",p.id).select("id");
+ if(r.error||!(r.data||[]).length){btn.disabled=false;alert("No se pudo eliminar. Probá de nuevo o revisá que hayas corrido la migración SQL.");return}
+ quitarFotos(p.fotos);mine.delete(p.id);closePanel();last="";load()}
+
+const STEPS=[50,75,100,125,150,175,200,250,300,350,400,450,500,600,700,800,900,1000].map(k=>k*1000);
+const opts=(sel,first)=>{sel.append(new Option(first,""));STEPS.forEach(v=>sel.append(new Option(v>=1e6?"USD 1.000.000":fmt(v),v)))};
+opts($("#pmin"),"Sin mínimo");opts($("#pmax"),"Sin máximo");
+const pf=()=>{pmin=Number($("#pmin").value)||0;pmax=Number($("#pmax").value)||Infinity;draw()};
+$("#pmin").onchange=pf;$("#pmax").onchange=pf;
+
+// ===== login con Google (Supabase Auth) =====
+const G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+const login=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+function paint(){const b=$("#login");b.textContent="";
+ if(user){const m=user.user_metadata||{},nm=m.full_name||m.name||user.email||"Mi cuenta",pic=m.avatar_url||m.picture;
+  if(pic){const i=new Image();i.className="ua";i.src=pic;i.alt="";i.referrerPolicy="no-referrer";b.append(i)}
+  b.append(mk("span",0,String(nm).split(" ")[0]),mk("span","mut","Salir"));b.setAttribute("aria-label","Cerrar sesión")}
+ else{b.insertAdjacentHTML("beforeend",G);b.append(mk("span","t-long","Ingresar con Google"),mk("span","t-short","Ingresar"));b.setAttribute("aria-label","Ingresar con Google")}}
+$("#login").onclick=()=>user?sb.auth.signOut():login();
+sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null;paint();if(user){last="";load();loadAg()}});
+sb.auth.onAuthStateChange((_e,s)=>{const n=s?s.user:null,ch=(n&&n.id)!==(user&&user.id);user=n;paint();if(ch){last="";load();loadAg()}});
+
+// ===== paneles =====
+function closePanel(){if(panel){panel.remove();panel=null}placing=false;if(dm){map.removeLayer(dm);dm=null}draft=null}
+let uid=0;
+function chips(items,multi,sel){const n="c"+(uid++),w=mk("div","chips"),all=[];
+ items.forEach(([v,t])=>{const l=mk("label","chip"),i=mk("input");i.type=multi?"checkbox":"radio";if(!multi)i.name=n;i.value=v;i.checked=sel.includes(String(v));l.append(i,mk("span",0,t));w.append(l);all.push(i)});
+ return {el:w,val:()=>all.filter(i=>i.checked).map(i=>i.value)}}
+const OPS=[["venta","Venta"],["alquiler","Alquiler"],["permuta","Permuta"]];
+const TIPOS=Object.entries(TIPO);
+const AMENS=AMEN.map(a=>[a,a]);
+// cabecera fija (título + botón cerrar) y cuerpo con scroll propio: el botón de cerrar nunca se pierde
+const shell=h=>{closePanel();const s=panel=mk("div","sheet"),hd=mk("div","shh"),x=mk("button","x","×"),b=mk("div","shb");
+ x.type="button";x.setAttribute("aria-label","Cerrar");x.onclick=closePanel;hd.append(mk("h2",0,h),x);s.append(hd,b);document.body.append(s);return b};
+
+// ===== filtros =====
+$("#fbtn").onclick=()=>{
+ const s=shell("Filtros"),cnt=mk("p","sub");
+ const op=chips(OPS,true,f.op),tp=chips(TIPOS,true,f.tipo),am=chips([["0","Todos"],["1","1+"],["2","2+"],["3","3+"],["4","4+"]],false,[String(f.amb)]),ae=chips(AMENS,true,f.am);
+ const clr=mk("button","btn ghost blk","Limpiar filtros");clr.style.marginTop="18px";
+ const apply=()=>{f.op=op.val();f.tipo=tp.val();f.amb=+(am.val()[0]||0);f.am=ae.val();draw();badge();cnt.textContent=vis().length+" en el mapa"};
+ s.append(cnt,mk("div","lab","Operación"),op.el,mk("div","lab","Tipo de propiedad"),tp.el,mk("div","lab","Ambientes mínimos"),am.el,mk("div","lab","Amenities"),ae.el,clr);
+ s.addEventListener("change",apply);apply();
+ clr.onclick=()=>{f={op:[],tipo:[],amb:0,am:[]};draw();badge();$("#fbtn").click()}};
+
+// ===== publicar / editar =====
+function setDraft(la,lo,z){draft={lat:la,lon:lo};if(dm)dm.setLatLng([la,lo]);else{dm=L.marker([la,lo],{icon:icon("d","Tu propiedad"),draggable:true}).addTo(map);dm.on("dragend",()=>{const p=dm.getLatLng();draft={lat:p.lat,lon:p.lng}})}
+ map.setView([la,lo],z||Math.max(map.getZoom(),16))}
+map.on("click",e=>{if(placing)setDraft(e.latlng.lat,e.latlng.lng)});
+
+async function subir(files,max){const out=[];
+ for(const fl of Array.from(files||[]).slice(0,Math.max(0,max))){if(!/^image\//.test(fl.type)||fl.size>5e6)continue;
+  const path=user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+(fl.type.split("/")[1]||"jpg").replace(/[^a-z0-9]/gi,"");
+  const {error}=await sb.storage.from("fotos").upload(path,fl,{contentType:fl.type});
+  if(!error)out.push(sb.storage.from("fotos").getPublicUrl(path).data.publicUrl)}
+ return out}
+$("#add").onclick=()=>openForm(null);
+
+function openForm(ex){if(!user){login();return}
+ const edit=!!ex,s=shell(edit?"Editar publicación":"Publicar propiedad"),cu=ag?colabUI(ex):null;placing=true;
+ const grp=mk("div","grp"),fld=(t,e)=>{const l=mk("label");l.append(mk("span",0,t),e);grp.append(l);return e};
+ const nm=fld("Tu nombre",mk("input"));nm.maxLength=40;nm.value=edit?ex.name:String((user.user_metadata||{}).full_name||"").split(" ")[0];
+ const ph=fld("Celular con WhatsApp",mk("input"));ph.type="tel";ph.placeholder="11 5555 5555";if(edit)ph.value=ex.phone;
+ const pc=fld("Precio que pedís (USD)",mk("input"));pc.type="number";pc.min=1;pc.inputMode="numeric";if(edit)pc.value=ex.price;
+ const m2=fld("Superficie (m²)",mk("input"));m2.type="number";m2.min=1;m2.inputMode="numeric";if(edit&&ex.m2)m2.value=ex.m2;
+ const ta=fld("Características y precio (máx. 200)",mk("textarea"));ta.maxLength=200;ta.placeholder="Luminoso, al frente, con balcón. Acepto permuta.";if(edit)ta.value=ex.descr||"";
+ const ct=mk("div","cnt",ta.value.length+"/200");ta.oninput=()=>ct.textContent=ta.value.length+"/200";
+ const op=chips(OPS,false,[edit?ex.operacion:"venta"]),tp=chips(TIPOS,false,[edit?ex.tipo:"depto"]),
+  am=chips([["1","1"],["2","2"],["3","3"],["4","4"],["5","5+"]],false,edit&&ex.ambientes?[String(Math.min(5,ex.ambientes))]:[]),
+  bn=chips([["1","1"],["2","2"],["3","3+"]],false,edit&&ex.banios?[String(Math.min(3,ex.banios))]:[]),
+  ae=chips(AMENS,true,edit?(ex.amenities||[]):[]);
+ const qn=chips([["d","Dueño"],["i","Inmobiliaria"]],false,[edit&&ex.es_inmobiliaria?"i":"d"]),fi=mk("input");fi.type="file";fi.accept="image/*";fi.multiple=true;fi.setAttribute("aria-label","Fotos");
+ let keep=edit?(ex.fotos||[]).filter(u=>/^https:\/\//.test(u)):[];const th=mk("div","thumbs");
+ const rt=()=>{th.textContent="";keep.forEach((u,i)=>{const w=mk("div","th"),im=new Image(),b=mk("button",0,"×");im.src=u;im.alt="Foto actual";im.referrerPolicy="no-referrer";b.type="button";b.setAttribute("aria-label","Quitar foto");b.onclick=()=>{keep.splice(i,1);rt()};w.append(im,b);th.append(w)});fi.disabled=keep.length>=6};
+ rt();
+ const gps=mk("button","btn ghost sm","Usar mi GPS"),ad=mk("input");ad.style.cssText="width:100%;padding:12px 16px;border:1px solid var(--line2);border-radius:16px;margin:16px 0 10px";ad.placeholder="O escribí la dirección (calle y altura)";
+ const bs=mk("button","btn ghost sm","Buscar dirección"),row=mk("div","row");gps.type=bs.type="button";row.append(gps,bs);
+ const ms=mk("div","msg",edit?"Podés arrastrar el pin para corregir la ubicación.":"Ubicá el pin con el GPS, la dirección o tocando el mapa. Podés arrastrarlo para ajustarlo."),ok=mk("button","btn blk",edit?"Guardar cambios":"Publicar");
+ // consentimientos (solo al publicar por primera vez)
+ const ckb=(parts)=>{const l=mk("label","ck"),i=mk("input"),sp=mk("span");i.type="checkbox";parts.forEach(x=>sp.append(x));l.append(i,sp);return {l,i}};
+ const lnk=t=>{const b=mk("button","lk",t);b.type="button";b.onclick=e=>{e.preventDefault();showLegal()};return b};
+ const tc=ckb(["Soy mayor de 18 años y leí y acepto los ",lnk("Términos y Condiciones"),", la ",lnk("Política de Privacidad")," y declaro que la información publicada es veraz y que tengo derecho a ofrecer el inmueble."]);
+ const ds=ckb(["Presto mi consentimiento libre, expreso e informado para que mi nombre, celular, fotos y la ubicación del inmueble sean publicados y visibles para cualquier persona, y para el tratamiento y la transferencia internacional de mis datos descriptos en la Política de Privacidad (Ley 25.326)."]);
+ s.append(mk("p","sub","Podés sumar hasta 6 fotos."),grp,ct,mk("div","lab","Publicás como"),qn.el,
+  mk("div","lab","Operación"),op.el,mk("div","lab","Tipo de propiedad"),tp.el,mk("div","lab","Ambientes"),am.el,mk("div","lab","Baños"),bn.el,mk("div","lab","Amenities"),ae.el,
+  mk("div","lab","Fotos (hasta 6, 5 MB c/u)"),th,fi,ad,row,ms);
+ if(cu)s.append(cu.el);if(!edit)s.append(tc.l,ds.l);
+ s.append(ok);
+ if(edit)setDraft(ex.lat,ex.lon,17);
+ gps.onclick=()=>{ms.className="msg";ms.textContent="Buscando tu ubicación…";navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{setDraft(p.coords.latitude,p.coords.longitude,17);ms.textContent="Pin colocado. Podés arrastrarlo."},()=>{ms.className="msg err";ms.textContent="No pudimos leer el GPS. Tocá el mapa."},{enableHighAccuracy:true,timeout:10000}):(ms.className="msg err",ms.textContent="Tu navegador no permite GPS.")};
+ bs.onclick=async()=>{const q=ad.value.trim();if(!q)return;ms.className="msg";ms.textContent="Buscando…";
+  try{const j=await(await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&q="+encodeURIComponent(q+", Buenos Aires"))).json();if(!j[0])throw 0;setDraft(+j[0].lat,+j[0].lon,17);ms.textContent="Pin colocado. Podés arrastrarlo."}catch(e){ms.className="msg err";ms.textContent="No encontramos esa dirección. Probá con el GPS o tocá el mapa."}};
+ ok.onclick=async()=>{const price=Math.round(Number(pc.value)),d=ta.value.trim(),n=nm.value.trim(),w=waNum(ph.value),tipo=tp.val()[0],ambs=+(am.val()[0]||0);
+  const bad=!n?"Poné tu nombre.":w.length<12?"Revisá el celular (código de área + número).":!(price>0)?"Poné el precio.":(tipo!=="terreno"&&!ambs)?"Elegí la cantidad de ambientes.":d.length<10?"Contá las características.":!draft?"Ubicá el pin en el mapa.":(!edit&&!(tc.i.checked&&ds.i.checked))?"Para publicar tenés que aceptar los Términos, la Política de Privacidad y el consentimiento.":"";
+  const cd=cu?cu.val():null;if(bad||cd===false){ms.className="msg err";ms.textContent=bad||"Revisá la comisión (0 a 10) y el % a compartir (0 a 100).";return}
+  ok.disabled=true;ms.className="msg";ms.textContent=edit?"Guardando…":"Subiendo…";
+  const nuevas=await subir(fi.files,6-keep.length),fotos=keep.concat(nuevas);
+  const data={name:n,phone:w,price,descr:d,lat:draft.lat,lon:draft.lon,operacion:op.val()[0],tipo,ambientes:tipo==="terreno"?null:ambs,banios:+(bn.val()[0]||0)||null,m2:Math.round(Number(m2.value))||null,amenities:ae.val(),es_inmobiliaria:qn.val()[0]==="i",fotos};
+  let error=null,quitar=[];
+  if(edit){const r=await sb.from("pins").update(data).eq("id",ex.id).select("id");
+   error=r.error||((r.data||[]).length?null:{message:"permiso"});
+   if(!error)quitar=(ex.fotos||[]).filter(u=>!keep.includes(u))}
+  else{data.user_id=user.id;data.terms_version=TERMS_V;const r=await sb.from("pins").insert(data).select("id");error=r.error;if(!error)ex={id:r.data&&r.data[0]&&r.data[0].id}}
+  if(error){quitarFotos(nuevas);ok.disabled=false;ms.className="msg err";ms.textContent=edit?"No se pudo guardar. ¿Corriste la migración SQL de edición?":"No se pudo publicar. ¿Ya corriste la migración SQL?";return}
+  if(cu&&ex&&ex.id)await guardarColab(ex.id,op.val()[0]==="venta"?cd:null);quitarFotos(quitar);closePanel();last="";load()};
 }
-const sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
 
-const COLS = "codigo,tipo_venta,tipo,barrio,titulo,zona,precio_usd,m2_total,m2_cubierta,ambientes,dormitorios,banos,expensas_ars,cochera,baulera,whatsapp,e_apta_credito,vence_en,fotos(path,orden)";
-let items = [], total = 0;
+// ===== términos y privacidad =====
+function legalText(){return `# TÉRMINOS Y CONDICIONES DE USO
+Versión ${TERMS_V}. Última actualización: ${TERMS_V}.
+## 1. Titular del Sitio
+Ladrillo Hub (el "Sitio") es operado por ${EMP.nombre}, CUIT/CUIL ${EMP.cuit}, con domicilio en ${EMP.dom} (el "Titular"). Contacto: ${EMP.mail}.
+## 2. Aceptación
+Al ingresar con tu cuenta de Google, publicar o editar un aviso, o utilizar el Sitio, declarás haber leído, comprendido y aceptado estos Términos y la Política de Privacidad. Si no estás de acuerdo, no uses el Sitio. Explorar el mapa no requiere cuenta. Para publicar es obligatorio marcar las casillas de aceptación; el Titular registra la versión de los Términos aceptada y la fecha y hora de la aceptación.
+## 3. Capacidad
+Solo pueden publicar personas mayores de 18 años con capacidad legal para contratar, o personas jurídicas debidamente representadas.
+## 4. Qué es y qué no es el Sitio
+El Sitio es una plataforma gratuita de exhibición de avisos que permite ubicar inmuebles en un mapa y contactar directamente al anunciante por WhatsApp. El Titular actúa únicamente como proveedor de alojamiento y exhibición de contenidos de terceros. NO es corredor inmobiliario, martillero ni inmobiliaria; no intermedia, no cobra comisiones, no participa en visitas, negociaciones, reservas, pagos, señas, firmas ni escrituras, y no es parte de ningún contrato celebrado entre usuarios. No verifica la identidad de los usuarios, la titularidad o el estado de dominio de los inmuebles, ni la veracidad, exactitud, vigencia o disponibilidad de los avisos, precios, medidas o fotografías. Las operaciones se realizan bajo exclusiva responsabilidad de las partes. Recomendamos verificar la identidad de la contraparte, solicitar el informe de dominio al Registro de la Propiedad Inmueble y no entregar dinero sin comprobar la operación.
+## 5. Obligaciones de quien publica
+Al publicar declarás y te comprometés a que: (a) la información es veraz, completa y actualizada; (b) sos titular del inmueble o contás con autorización expresa y suficiente del titular o con la habilitación legal necesaria para ofrecerlo; si actuás como inmobiliaria o corredor, contás con las habilitaciones exigidas por la normativa aplicable; (c) los datos personales que publicás son tuyos o tenés el consentimiento de su titular; (d) sos titular de los derechos sobre las fotografías y textos, y no incluís personas identificables, datos personales de terceros, documentos ni información confidencial sin su consentimiento (derecho a la imagen, art. 53 del Código Civil y Comercial; Ley 11.723); (e) el inmueble está ubicado en la Ciudad Autónoma de Buenos Aires; (f) eliminarás, marcarás como reservado o cerrado, o actualizarás el aviso cuando el inmueble deje de estar disponible o cambien sus condiciones; (g) cumplirás la normativa aplicable a la operación publicada.
+Está prohibido: publicar avisos falsos, engañosos, duplicados o con fines de estafa; contenido discriminatorio (Ley 23.592), ilegal, difamatorio, injurioso, sexual u ofensivo; infringir derechos de terceros; publicar spam, publicidad ajena a inmuebles o enlaces externos; usar bots, scraping o cualquier recolección automatizada; intentar vulnerar la seguridad del Sitio; y suplantar identidades.
+## 6. Uso de los datos de contacto de los anunciantes
+Quien acceda a los datos de contacto publicados solo puede utilizarlos para consultar por el inmueble. Está prohibido copiarlos masivamente, almacenarlos en bases de datos, cederlos, usarlos para publicidad, spam, ofertas comerciales ajenas al aviso, hostigamiento o cualquier fin distinto, conforme la Ley 25.326 y demás normas aplicables.
+## 7. Licencia sobre los contenidos
+Conservás la titularidad de tus contenidos. Al publicar le otorgás al Titular una licencia gratuita, no exclusiva, mundial y revocable (eliminando el aviso) para alojar, reproducir, adaptar su formato o tamaño y comunicar públicamente esos contenidos a través del Sitio mientras el aviso esté publicado. Al eliminar un aviso, este deja de mostrarse; pueden subsistir copias de respaldo por un plazo limitado y copias hechas por terceros fuera del control del Titular.
+## 8. Moderación y reportes
+El Titular no tiene obligación de controlar previamente los contenidos, pero puede, a su criterio y sin aviso previo, ocultar, modificar o eliminar avisos y suspender o bloquear cuentas que incumplan estos Términos o la ley, o ante denuncias fundadas. Cualquier persona puede reportar contenido ilícito o que afecte sus derechos mediante el botón "Reportar esta publicación" o escribiendo a ${EMP.mail}, indicando el aviso, el motivo, y sus datos de contacto y acreditando, de corresponder, su derecho afectado. El Titular analizará el reporte con diligencia y retirará el contenido cuando su ilicitud sea manifiesta o lo ordene una autoridad competente. El Titular colaborará con las autoridades judiciales y administrativas y podrá informarles los datos que le requieran conforme la ley.
+## 9. Responsabilidad
+En la máxima medida permitida por la ley: (a) el Sitio se ofrece "tal cual" y "según disponibilidad", sin garantía de funcionamiento continuo o libre de errores; (b) el Titular no responde por la veracidad ni licitud de los contenidos publicados por usuarios, ni por los daños derivados de contactos, negociaciones, operaciones, fraudes o incumplimientos entre usuarios, ni por el uso que terceros hagan de los datos publicados; (c) el Titular no responde por servicios de terceros (Google, Supabase, WhatsApp/Meta, OpenStreetMap), ni por interrupciones ajenas a su control; (d) el Titular responderá por contenidos de terceros únicamente en los supuestos y con el alcance que establezcan la ley y la jurisprudencia aplicables. Nada de lo aquí dispuesto limita derechos irrenunciables ni excluye responsabilidades que por ley no puedan excluirse, incluidos los derechos de los consumidores y usuarios (Ley 24.240) y la responsabilidad por dolo.
+## 10. Indemnidad
+Quien publica mantendrá indemne al Titular frente a reclamos, daños, multas y gastos (incluidos honorarios razonables) de terceros o autoridades derivados de sus contenidos, de su incumplimiento de estos Términos o de la normativa, en la medida permitida por la ley.
+## 11. Propiedad intelectual del Sitio
+La marca, el diseño y el código del Sitio pertenecen al Titular. Los mapas son © OpenStreetMap contributors (licencia ODbL).
+## 12. Servicios de terceros
+El Sitio utiliza Google (inicio de sesión), Supabase (base de datos, autenticación y almacenamiento), OpenStreetMap/Nominatim (mapas y búsqueda de direcciones) y WhatsApp (contacto). Esos servicios se rigen por sus propios términos y políticas.
+## 13. Baja
+Podés editar o eliminar tus avisos en cualquier momento desde el Sitio, y solicitar la eliminación de tu cuenta y datos escribiendo a ${EMP.mail}. El Titular puede suspender o cancelar el acceso ante incumplimientos.
+## 14. Modificaciones
+El Titular puede modificar estos Términos. La versión vigente estará publicada en el Sitio con su fecha. El uso posterior implica aceptación; ante cambios sustanciales se solicitará una nueva aceptación para publicar.
+## 15. Ley aplicable y jurisdicción
+Estos Términos se rigen por las leyes de la República Argentina. Para cualquier controversia serán competentes los tribunales ordinarios de la Ciudad Autónoma de Buenos Aires, sin perjuicio de los derechos que la ley otorga a los consumidores y usuarios para elegir otra jurisdicción. Ante reclamos como consumidor podés acudir a la Dirección General de Defensa y Protección del Consumidor de la Ciudad de Buenos Aires o a la Dirección Nacional de Defensa del Consumidor.
+## 16. Validez parcial
+Si alguna cláusula fuera declarada nula o inaplicable, las restantes mantendrán su plena vigencia.
+## 17. Red de agentes
+La Red de agentes es un espacio para que agentes inmobiliarios y corredores se contacten entre sí. Quien se registra como agente declara contar con las habilitaciones que la normativa aplicable exija para su actividad. Los pedidos de compradores no pueden incluir nombre, teléfono, correo ni ningún dato que identifique al cliente; solo lo que busca (zona, tipo, ambientes y presupuesto). Los datos de contacto de los agentes y los pedidos son visibles únicamente para agentes con sello verificado. El sello verificado habilita el acceso a la red y no garantiza la idoneidad, solvencia ni habilitación del agente. El reparto de comisiones es un acuerdo exclusivo entre los agentes: el Titular no interviene, no cobra porcentaje sobre operaciones, no garantiza el pago ni responde por incumplimientos. Los cálculos de comisión que muestra el Sitio son orientativos. Los pedidos vencen a los 30 días si no se renuevan.
 
-/* arma la consulta con los filtros elegidos (se filtra en la base, no en el navegador) */
-function buildQuery() {
-  const g = n => ff.elements[n], v = n => g(n).value.trim();
-  let q = sb.from("propiedades").select(COLS, { count: "exact" }).gt("vence_en", new Date().toISOString()).order("orden", { referencedTable: "fotos" });
-  if (v("tipo_venta")) q = q.eq("tipo_venta", v("tipo_venta"));
-  if (v("tipo")) q = q.eq("tipo", v("tipo"));
-  if (v("barrio")) q = q.eq("barrio", v("barrio"));
-  if (v("pmin")) q = q.gte("precio_usd", v("pmin"));
-  if (v("pmax")) q = q.lte("precio_usd", v("pmax"));
-  if (v("amb")) q = q.gte("ambientes", v("amb"));
-  if (v("dorm")) q = q.gte("dormitorios", v("dorm"));
-  if (v("banos")) q = q.gte("banos", v("banos"));
-  if (v("m2")) q = q.gte("m2_total", v("m2"));
-  if (v("antig")) q = q.lte("antiguedad", v("antig"));
-  if (g("cochera").checked) q = q.not("cochera", "is", null);
-  if (g("baulera").checked) q = q.eq("baulera", true);
-  if (g("credito").checked) q = q.eq("e_apta_credito", true);
-  const am = $$('[name="amen"]:checked', ff).map(i => i.value);
-  if (am.length) q = q.contains("amenities", am);
-  const o = $("#ord").value;
-  return o === "pa" ? q.order("precio_usd", { ascending: true })
-       : o === "pd" ? q.order("precio_usd", { ascending: false })
-       : o === "m2" ? q.order("m2_total", { ascending: false })
-       : q.order("publicada_en", { ascending: false });
-}
+# POLÍTICA DE PRIVACIDAD Y TRATAMIENTO DE DATOS PERSONALES
+## 1. Responsable
+El responsable del tratamiento es ${EMP.nombre}, CUIT/CUIL ${EMP.cuit}, domicilio en ${EMP.dom}, contacto ${EMP.mail}. Esta política se rige por la Ley 25.326 de Protección de los Datos Personales, su decreto reglamentario 1558/2001 y normas concordantes.
+## 2. Datos que tratamos
+(a) Datos de tu cuenta de Google: nombre, correo electrónico, foto de perfil e identificador de usuario. (b) Datos del aviso: nombre, número de celular/WhatsApp, descripción, precio, características, fotografías y la ubicación (coordenadas) del inmueble, que vos cargás. (c) Ubicación GPS de tu dispositivo, solo si presionás "Usar mi GPS", para colocar el pin; no la guardamos aparte de las coordenadas que decidas publicar. (d) Datos técnicos (IP, navegador, registros) que generan los proveedores de infraestructura. (e) La versión de los Términos aceptada y la fecha y hora de aceptación. (f) Estadísticas anónimas de cada aviso: cuántas veces se abre. No se asocian a una persona identificable y solo las ve quien publicó el aviso.
+## 3. Finalidades
+Crear y administrar tu cuenta; publicar y mostrar tu aviso en el mapa; permitir que interesados te contacten; permitirte editar, eliminar y ver estadísticas de tus avisos; prevenir fraudes y abusos, garantizar la seguridad y atender reportes y reclamos; conservar prueba de tu aceptación; y cumplir obligaciones legales o requerimientos de autoridades. No vendemos tus datos ni los usamos para publicidad de terceros.
+## 4. Consentimiento
+Tratamos tus datos con tu consentimiento libre, expreso e informado (art. 5, Ley 25.326), que otorgás al marcar las casillas al publicar. Podés revocarlo en cualquier momento eliminando tu aviso o escribiendo a ${EMP.mail}, sin efectos retroactivos.
+## 5. Datos que se hacen públicos
+Al publicar, tu nombre, tu número de celular, tus fotografías, la descripción y la ubicación del inmueble serán visibles para cualquier persona que acceda al Sitio, sin necesidad de registrarse, y podrán ser copiados o utilizados por terceros fuera del control del Titular. Tu correo electrónico y demás datos de la cuenta de Google no se muestran públicamente. Publicá únicamente los datos que quieras hacer públicos. Si te registrás como agente, tu nombre, celular e inmobiliaria, tus pedidos y los datos de comisión de tus avisos serán visibles para los agentes verificados de la red.
+## 6. Destinatarios y transferencias internacionales
+No cedemos tus datos a terceros, salvo: (a) proveedores que los tratan por nuestra cuenta (Google, Supabase, OpenStreetMap/Nominatim, que recibe las direcciones que escribas para ubicar el pin); (b) autoridades judiciales o administrativas competentes que los requieran legalmente; (c) cuando una ley lo exija. Los servidores de estos proveedores pueden estar ubicados fuera de Argentina, incluso en países que no brinden un nivel de protección adecuado según el art. 12 de la Ley 25.326. Al aceptar, consentís expresamente esa transferencia.
+## 7. Conservación
+Conservamos tus datos mientras tu aviso esté publicado o tu cuenta esté activa. Al eliminar un aviso se retira de la vista pública y se borran sus fotografías; pueden persistir copias de respaldo y registros por un tiempo limitado, y la prueba de aceptación de los Términos durante los plazos de prescripción legales para la defensa de derechos.
+## 8. Seguridad
+Aplicamos medidas técnicas y organizativas razonables (conexión cifrada, control de acceso a nivel de fila, autenticación mediante Google) para proteger tus datos (art. 9, Ley 25.326). Ningún sistema es completamente seguro.
+## 9. Tus derechos
+Tenés derecho de acceso, rectificación, actualización y supresión de tus datos (arts. 14 a 16, Ley 25.326). Podés editar o eliminar tus avisos desde el Sitio, o ejercer tus derechos escribiendo a ${EMP.mail} con tu nombre y copia de tu DNI. Responderemos dentro de los plazos legales: 10 días corridos para el acceso y 5 días hábiles para rectificación, actualización o supresión.
+El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley Nº 25.326. La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley Nº 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.
+## 10. Menores
+El Sitio no está dirigido a menores de 18 años. Si detectamos datos de un menor, los eliminaremos.
+## 11. Almacenamiento local y cookies
+El Sitio utiliza almacenamiento del navegador necesario para mantener tu sesión iniciada. No utilizamos cookies publicitarias propias. Los proveedores de terceros pueden aplicar las suyas conforme a sus políticas.
+## 12. Cambios
+Podemos actualizar esta política; la versión vigente estará siempre disponible en el Sitio con su fecha.`}
+function showLegal(){if($(".ov"))return;
+ const o=mk("div","ov"),dl=mk("div","dlg"),hd=mk("div","shh"),x=mk("button","x","×"),bd=mk("div","db");
+ o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+ x.type="button";x.setAttribute("aria-label","Cerrar");const close=()=>o.remove();x.onclick=close;
+ o.onclick=e=>{if(e.target===o)close()};
+ hd.append(mk("h2",0,"Términos y privacidad"),x);
+ legalText().split("\n").forEach(l=>{if(l.startsWith("# "))bd.append(mk("h3",0,l.slice(2)));else if(l.startsWith("## "))bd.append(mk("h4",0,l.slice(3)));else if(l.trim())bd.append(mk("p",0,l))});
+ dl.append(hd,bd);o.append(dl);document.body.append(o);x.focus()}
+$("#legalb").onclick=showLegal;
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=$(".ov");if(o)o.remove();else if(panel)closePanel()});
 
-const usd = n => "USD " + Number(n).toLocaleString("es-AR");
-const phone = t => { let n = String(t || "").replace(/\D/g, "").replace(/^0+/, ""); return n.startsWith("54") ? n : "549" + n; };
-const foto = p => p ? sb.storage.from("propiedades").getPublicUrl(p).data.publicUrl : "";
 
-const cdHTML = d => { const r = Math.max(0, Math.min(30, d)) / 30, t = d <= 0 ? "Aviso vencido" : d === 1 ? "1 día restante" : d + " días restantes";
-  return `<div class="cd" role="img" aria-label="${t}"><span class="cdl">${t}</span><span class="cdb"><i style="width:${Math.max(4, r * 100)}%;background:hsl(${Math.round(120 * r)} 78% 42%)"></i></span></div>`; };
-function card(p) {
-  const f = p.fotos && p.fotos[0], m2 = p.m2_cubierta ? p.m2_cubierta + " m² cub." : p.m2_total + " m²";
-  const hechos = [p.ambientes + " amb.", p.dormitorios + " dorm.", p.banos ? p.banos + " baño" + (p.banos > 1 ? "s" : "") : "", m2, p.cochera || "", p.baulera ? "Baulera" : ""].filter(Boolean);
-  const msg = "Hola, vi tu propiedad en Ladrillo Hub (" + p.codigo + "): " + p.titulo + ". Me gustaría más información.";
-  const det = "propiedad.html?c=" + encodeURIComponent(p.codigo);
-  return `<article class="card"><a class="im" href="${det}" aria-label="Ver detalle: ${esc(p.titulo)}">${f ? `<img src="${esc(foto(f.path))}" alt="${esc(p.titulo)}" loading="lazy">` : ""}<span class="tg">${esc(p.tipo_venta)}</span></a>
-  <div class="cb">${cdHTML(Math.ceil((new Date(p.vence_en) - Date.now()) / 864e5))}<div class="pr">${usd(p.precio_usd)}${p.expensas_ars ? ` <small>· exp. $${Number(p.expensas_ars).toLocaleString("es-AR")}</small>` : ""}</div>
-  <h2 class="ti"><a href="${det}">${esc(p.titulo)}</a></h2><div class="lo">${esc(p.tipo)} · ${esc(p.zona)}, ${esc(p.barrio)}</div>
-  <div class="ft">${hechos.map(h => `<span>${esc(h)}</span>`).join("")}</div>
-  <div class="acts"><a class="btn sm" href="${det}">Ver detalle</a><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(phone(p.whatsapp), msg)}">WhatsApp</a></div></div></article>`;
-}
+/* ===== RED DE AGENTES ===== */
+// Barrios con su centro aproximado: cada aviso se asigna al barrio más cercano para poder cruzar por zona
+const BARR=Object.fromEntries("Agronomía,-34.593,-58.493;Almagro,-34.608,-58.420;Balvanera,-34.609,-58.405;Barracas,-34.642,-58.376;Belgrano,-34.562,-58.456;Boedo,-34.629,-58.418;Caballito,-34.619,-58.443;Chacarita,-34.588,-58.455;Coghlan,-34.560,-58.472;Colegiales,-34.575,-58.449;Constitución,-34.627,-58.385;Flores,-34.628,-58.463;Floresta,-34.631,-58.484;La Boca,-34.635,-58.363;La Paternal,-34.598,-58.468;Liniers,-34.646,-58.521;Mataderos,-34.660,-58.502;Monserrat,-34.612,-58.380;Monte Castro,-34.617,-58.511;Nueva Pompeya,-34.650,-58.412;Núñez,-34.545,-58.463;Palermo,-34.581,-58.425;Parque Avellaneda,-34.649,-58.480;Parque Chacabuco,-34.636,-58.437;Parque Chas,-34.585,-58.481;Parque Patricios,-34.637,-58.399;Puerto Madero,-34.610,-58.363;Recoleta,-34.589,-58.397;Retiro,-34.591,-58.375;Saavedra,-34.553,-58.485;San Cristóbal,-34.623,-58.401;San Nicolás,-34.604,-58.380;San Telmo,-34.621,-58.372;Vélez Sarsfield,-34.632,-58.495;Versalles,-34.632,-58.520;Villa Crespo,-34.600,-58.438;Villa del Parque,-34.605,-58.490;Villa Devoto,-34.600,-58.515;Villa Gral. Mitre,-34.612,-58.468;Villa Lugano,-34.676,-58.470;Villa Luro,-34.636,-58.505;Villa Ortúzar,-34.581,-58.468;Villa Pueyrredón,-34.575,-58.495;Villa Real,-34.622,-58.521;Villa Riachuelo,-34.690,-58.465;Villa Santa Rita,-34.617,-58.480;Villa Soldati,-34.668,-58.440;Villa Urquiza,-34.573,-58.488".split(";").map(s=>{const a=s.split(",");return[a[0],[+a[1],+a[2]]]}));
+const zonaDe=p=>{let b="",m=1e9;for(const k in BARR){const d=(BARR[k][0]-p.lat)**2+(BARR[k][1]-p.lon)**2;if(d<m){m=d;b=k}}return b};
+let ag=null,colab=new Map();
+const VENCE=30*864e5,dias=d=>{const n=Math.floor((Date.now()-new Date(d))/864e5);return n<1?"hoy":"hace "+n+(n===1?" día":" días")};
+const gf=()=>{const g=mk("div","grp");return[g,(t,e)=>{const l=mk("label");l.append(mk("span",0,t),e);g.append(l);return e}]};
+const numf=(e,a,b)=>{e.type="number";e.step="any";e.min=a;e.max=b;return e};
+const waLink=(ph,t)=>"https://wa.me/"+ph+"?text="+encodeURIComponent(t);
+const resumen=x=>(TIPO[x.tipo]||"")+(x.ambientes?" "+x.ambientes+"+ amb":"")+" · "+x.zonas.join(", ")+" · hasta "+fmt(x.presupuesto);
+const SEL_AG="*,agentes(nombre,phone,inmobiliarias(nombre))";
 
-function render() {
-  grid.innerHTML = items.length ? items.map(card).join("")
-    : '<div class="empty"><h2>No hay propiedades con esos filtros</h2><p>Probá ampliar la búsqueda o <a href="publicar.html">publicá la tuya</a>.</p></div>';
-  cnt.textContent = total + (total === 1 ? " propiedad" : " propiedades");
-  more.hidden = items.length >= total;
-}
+async function loadAg(){ag=null;colab=new Map();if(!user)return;
+ const r=await sb.from("agentes").select("*,inmobiliarias(nombre)").eq("user_id",user.id).maybeSingle();ag=r.data||null;
+ if(ag){const c=await sb.from("pin_colab").select("*").eq("user_id",user.id);(c.data||[]).forEach(x=>colab.set(x.pin_id,x))}}
+async function guardarColab(id,cd){
+ try{if(cd)await sb.from("pin_colab").upsert({pin_id:id,user_id:user.id,com_vendedor:cd.com_vendedor,reparto:cd.reparto});
+ else await sb.from("pin_colab").delete().eq("pin_id",id)}catch(e){}
+ loadAg()}
+// bloque "comparto comisión" dentro del formulario de publicar (solo agentes registrados)
+function colabUI(ex){const c=ex&&colab.get(ex.id),w=mk("div"),l=mk("label","ck"),i=mk("input"),[g,f]=gf();i.type="checkbox";i.checked=!!c;
+ l.append(i,mk("span",0,"Comparto comisión con colegas (los datos de comisión solo los ven agentes verificados)"));
+ const cv=numf(f("Comisión que cobrás al vendedor (%)",mk("input")),0,10),rv=numf(f("% de tu comisión que ofrecés al colega",mk("input")),0,100);
+ cv.value=c?c.com_vendedor:2;rv.value=c?c.reparto:50;
+ const sh=()=>{g.style.display=i.checked?"":"none"};i.onchange=sh;sh();w.append(l,g);
+ return{el:w,val:()=>!i.checked?null:(cv.value===""||rv.value===""||+cv.value<0||+cv.value>10||+rv.value<0||+rv.value>100)?false:{com_vendedor:+cv.value,reparto:Math.round(+rv.value)}}}
 
-/* reset=true: vuelve a pedir lo que ya se estaba viendo (sirve para refrescos automáticos) */
-let busy = false;
-async function load(reset) {
-  if (busy) return; busy = true;
-  const to = reset ? Math.max(PAGE, items.length) - 1 : items.length + PAGE - 1, from = reset ? 0 : items.length;
-  const { data, count, error } = await buildQuery().range(from, to);
-  busy = false;
-  if (error) { cnt.textContent = ""; grid.innerHTML = '<div class="empty"><div class="msg">No pudimos cargar las propiedades. Probá de nuevo en un momento.</div></div>'; console.error(error); return; }
-  items = reset ? data : items.concat(data); total = count ?? items.length; render();
-}
-const fresh = () => { items = []; load(true); };
+async function openRed(){if(!user){login();return}
+ await loadAg();if(!ag)return perfil();
+ const s=shell("Red de agentes"),tabs=mk("div","est"),body=mk("div"),T=[["Pedidos",pedidos],["Coincidencias",coincidencias],["Mi perfil",null]];
+ T.forEach(([t,fn],k)=>{const b=mk("button","seg"+(k?"":" on"),t);b.type="button";b.onclick=()=>{if(!fn)return perfil();[...tabs.children].forEach(x=>x.classList.toggle("on",x===b));body.textContent="";fn(body)};tabs.append(b)});
+ tabs.style.marginBottom="14px";s.append(tabs,body);pedidos(body)}
 
-/* barrios disponibles, tomados de los avisos publicados */
-async function loadBarrios() {
-  const { data } = await sb.from("propiedades").select("barrio");
-  const sel = ff.elements.barrio, cur = sel.value;
-  const bs = [...new Set((data || []).map(r => r.barrio))].sort((a, b) => a.localeCompare(b, "es"));
-  sel.innerHTML = '<option value="">Todos</option>' + bs.map(b => `<option>${esc(b)}</option>`).join("");
-  sel.value = cur;
-}
+async function perfil(){
+ const r=await sb.from("inmobiliarias").select("nombre").order("nombre"),lista=(r.data||[]).map(x=>x.nombre);
+ const s=shell(ag?"Mi perfil de agente":"Registrate como agente"),[g,f]=gf();
+ const nm=f("Tu nombre",mk("input")),ph=f("Celular con WhatsApp",mk("input")),im=f("Inmobiliaria (elegí o escribí una nueva)",mk("input")),dl=mk("datalist");
+ nm.maxLength=40;ph.type="tel";ph.placeholder="11 5555 5555";im.maxLength=60;im.setAttribute("list","dl-inmo");dl.id="dl-inmo";lista.forEach(n=>dl.append(new Option(n)));
+ nm.value=ag?ag.nombre:String((user.user_metadata||{}).full_name||"").split(" ")[0];ph.value=ag?ag.phone:"";im.value=ag&&ag.inmobiliarias?ag.inmobiliarias.nombre:"";
+ const l=mk("label","ck"),ck=mk("input"),ms=mk("div","msg"),ok=mk("button","btn blk",ag?"Guardar":"Registrarme");ck.type="checkbox";
+ l.append(ck,mk("span",0,"Soy agente inmobiliario o corredor, acepto los Términos (sección 17) y me comprometo a no cargar nombre, teléfono ni datos identificables de mis clientes."));
+ s.append(mk("p","sub",ag?(ag.verificado?"Sello verificado activo: ya ves pedidos y coincidencias de colegas.":"Sello verificado pendiente. Escribinos a "+EMP.mail+" para activarlo."):"Entrá a la red de colegas: cargá pedidos de tus compradores y encontrá el match."),g,dl);
+ if(!ag)s.append(l);s.append(ms,ok);
+ if(ag){const bk=mk("button","btn ghost blk","Volver a la red");bk.type="button";bk.style.marginTop="10px";bk.onclick=openRed;s.append(bk)}
+ ok.onclick=async()=>{const n=nm.value.trim(),w=waNum(ph.value),i=im.value.trim().replace(/\s+/g," ");
+  const bad=!n?"Poné tu nombre.":w.length<12?"Revisá el celular (código de área + número).":i.length<2?"Poné tu inmobiliaria (o Independiente).":(!ag&&!ck.checked)?"Tenés que aceptar las condiciones.":"";
+  if(bad){ms.className="msg err";ms.textContent=bad;return}
+  ok.disabled=true;ms.className="msg";ms.textContent="Guardando…";
+  const r=await sb.rpc("obtener_inmobiliaria",{p_nombre:i}),d={nombre:n,phone:w,inmobiliaria_id:r.data};
+  const q=r.error?r:ag?await sb.from("agentes").update(d).eq("user_id",user.id):await sb.from("agentes").insert({...d,user_id:user.id,terms_version:TERMS_V});
+  if(q.error){ok.disabled=false;ms.className="msg err";ms.textContent="No se pudo guardar. ¿Corriste la migración SQL de la red de agentes?";return}
+  openRed()}}
 
-let t;
-const later = () => { clearTimeout(t); t = setTimeout(fresh, 350); };
-ff.addEventListener("input", later); ff.addEventListener("change", later);
-$("#ord").addEventListener("change", fresh);
-more.addEventListener("click", () => load(false));
-$("#clr").addEventListener("click", e => { e.preventDefault(); ff.reset(); fresh(); });
-ff.addEventListener("submit", e => e.preventDefault());
+function pcard(x,mine){const c=mk("div","stat pc"),old=Date.now()-new Date(x.renovado_at)>VENCE,a=x.agentes||{};
+ c.append(mk("b",0,resumen(x)),mk("span",0,"Comisión al comprador "+x.com_comprador+"% · ofrece compartir "+x.reparto+"% · actualizado "+dias(x.renovado_at)+(old?" (VENCIDO, renovalo)":"")));
+ if(x.nota)c.append(mk("span",0,x.nota));
+ if(mine){const r=mk("button","btn ghost sm","Renovar"),z=mk("button","btn red sm","Cerrar pedido");r.type=z.type="button";
+  r.onclick=async()=>{await sb.from("pedidos").update({renovado_at:new Date().toISOString()}).eq("id",x.id);openRed()};
+  z.onclick=async()=>{if(confirm("¿Cerrar este pedido? Dejará de verse en la red.")){await sb.from("pedidos").update({estado:"cerrado"}).eq("id",x.id);openRed()}};c.append(r,z)}
+ else{c.append(mk("span",0,(a.nombre||"Agente")+(a.inmobiliarias?" · "+a.inmobiliarias.nombre:"")));
+  if(a.phone){const w=mk("a","btn wa sm","Escribir por WhatsApp");w.href=waLink(a.phone,"Hola "+a.nombre+", vi tu pedido en Ladrillo Hub ("+resumen(x)+"). Tengo una propiedad que puede encajar.");w.target="_blank";w.rel="noopener";c.append(w)}}
+ return c}
 
-/* avisos nuevos: aparecen solos (Realtime) y, por las dudas, se refresca cada minuto */
-sb.channel("propiedades-vivo").on("postgres_changes", { event: "*", schema: "public", table: "propiedades" }, () => { loadBarrios(); load(true); }).subscribe();
-setInterval(() => { if (!document.hidden) { loadBarrios(); load(true); } }, 60000);
+async function pedidos(b){
+ b.append(mk("p","msg","Cargando…"));
+ const nuevo=mk("button","btn blk","Cargar pedido de un comprador");nuevo.type="button";nuevo.onclick=pedidoForm;
+ const r=await sb.from("pedidos").select(SEL_AG).eq("estado","activo").order("renovado_at",{ascending:false});
+ b.textContent="";b.append(nuevo);
+ if(r.error){b.append(mk("p","msg err","No se pudieron cargar los pedidos. ¿Corriste la migración SQL de la red de agentes?"));return}
+ const all=r.data||[],my=all.filter(x=>x.user_id===user.id),ot=all.filter(x=>x.user_id!==user.id);
+ b.append(mk("div","lab","Mis pedidos ("+my.length+")"));my.forEach(x=>b.append(pcard(x,true)));
+ b.append(mk("div","lab","Pedidos de colegas"));
+ if(!ag.verificado){const n=await sb.rpc("pedidos_activos");b.append(mk("p","sub","Hay "+(n.data||0)+" pedidos activos en la red. El detalle y el contacto de los colegas se habilitan con el sello verificado: escribinos a "+EMP.mail+"."));return}
+ if(!ot.length)b.append(mk("p","sub","Todavía no hay pedidos de otros colegas."));
+ ot.forEach(x=>b.append(pcard(x,false)))}
 
-loadBarrios(); load(true);
+function pedidoForm(){const s=shell("Pedido de comprador");
+ const tp=chips(TIPOS,false,["depto"]),zn=chips(Object.keys(BARR).map(k=>[k,k]),true,[]),am=chips([["0","Cualquiera"],["1","1+"],["2","2+"],["3","3+"],["4","4+"]],false,["0"]);
+ const [g,f]=gf(),pc=numf(f("Presupuesto máximo (USD)",mk("input")),1,1e9),cb=numf(f("Comisión que paga el comprador (%)",mk("input")),0,10),rp=numf(f("% de esa comisión que ofrecés al colega",mk("input")),0,100),ta=f("Requisitos (máx. 200, sin datos del cliente)",mk("textarea"));
+ cb.value=4;rp.value=50;ta.maxLength=200;ta.placeholder="Luminoso, con balcón, hasta 20 años. Cliente con crédito aprobado.";
+ const ms=mk("div","msg"),ok=mk("button","btn blk","Publicar pedido");
+ s.append(mk("p","sub","Solo lo que busca tu cliente. Nunca su nombre ni su teléfono."),mk("div","lab","Tipo de propiedad"),tp.el,mk("div","lab","Zonas (hasta 8)"),zn.el,mk("div","lab","Ambientes mínimos"),am.el,mk("div","lab","Presupuesto y comisión"),g,ms,ok);
+ ok.onclick=async()=>{const z=zn.val(),pre=Math.round(+pc.value),n=ta.value.trim();
+  const bad=!z.length||z.length>8?"Elegí de 1 a 8 zonas.":!(pre>0)?"Poné el presupuesto máximo.":(cb.value===""||+cb.value<0||+cb.value>10)?"La comisión debe estar entre 0 y 10.":(rp.value===""||+rp.value<0||+rp.value>100)?"El % a compartir debe estar entre 0 y 100.":(/\d[\d\s.\-]{7,}\d/.test(n)||/@/.test(n))?"La nota no puede incluir teléfonos ni mails.":"";
+  if(bad){ms.className="msg err";ms.textContent=bad;return}
+  ok.disabled=true;ms.className="msg";ms.textContent="Publicando…";
+  const {error}=await sb.from("pedidos").insert({user_id:user.id,tipo:tp.val()[0],zonas:z,ambientes:+am.val()[0]||null,presupuesto:pre,com_comprador:+cb.value,reparto:Math.round(+rp.value),nota:n||null});
+  if(error){ok.disabled=false;ms.className="msg err";ms.textContent="No se pudo publicar el pedido. ¿Corriste la migración SQL?";return}
+  openRed()}}
+
+// cruce: pedido vs aviso (misma zona, tipo, precio dentro del presupuesto y ambientes suficientes)
+const encaja=(x,p)=>x.tipo===p.tipo&&p.price<=x.presupuesto&&(p.ambientes||0)>=(x.ambientes||0)&&x.zonas.includes(zonaDe(p));
+// reparto: cada agente se queda con su parte de lo propio y recibe lo que el otro ofrece compartir
+const repa=(x,c)=>{const cb=+x.com_comprador,cv=+c.com_vendedor,a=cb*(100-x.reparto)/100+cv*c.reparto/100;return{tot:cb+cv,ped:a,pin:cb+cv-a}};
+const pct=n=>(Math.round(n*100)/100)+"%";
+async function coincidencias(b){
+ if(!ag.verificado){b.append(mk("p","sub","El cruce automático de pedidos y propiedades se habilita con el sello verificado. Escribinos a "+EMP.mail+" para activarlo."));return}
+ b.append(mk("p","msg","Buscando coincidencias…"));
+ const [r1,r2]=await Promise.all([sb.from("pedidos").select(SEL_AG).eq("estado","activo").gte("renovado_at",new Date(Date.now()-VENCE).toISOString()),sb.from("pin_colab").select("*")]);
+ b.textContent="";
+ const pd=r1.data||[],cl=r2.data||[],by=new Map(pins.map(p=>[p.id,p])),out=[];
+ cl.forEach(c=>{const p=by.get(c.pin_id);if(!p||p.estado!=="disponible"||p.operacion!=="venta")return;
+  pd.forEach(x=>{if(x.user_id!==c.user_id&&(x.user_id===user.id||c.user_id===user.id)&&encaja(x,p))out.push({x,p,c})})});
+ if(!out.length){b.append(mk("p","sub","Todavía no hay coincidencias. Cargá un pedido o publicá una propiedad marcando que compartís comisión con colegas."));return}
+ out.forEach(({x,p,c})=>{const mp=x.user_id===user.id,r=repa(x,c),mi=mp?r.ped:r.pin,d=mk("div","stat pc"),a=x.agentes||{};
+  d.append(mk("b",0,mp?"Tu pedido encaja con una propiedad":"Tu propiedad encaja con un pedido"),
+   mk("span",0,mp?(TIPO[p.tipo]||"")+" · "+zonaDe(p)+" · "+fmt(p.price)+" · "+p.name:resumen(x)+" · "+(a.nombre||"Agente")+(a.inmobiliarias?" ("+a.inmobiliarias.nombre+")":"")),
+   mk("span",0,"Comisión total "+pct(r.tot)+" · tu parte "+pct(mi)+" ≈ "+fmt(Math.round(p.price*mi/100))+" · actualizado "+dias(x.renovado_at)));
+  const w=mk("a","btn wa sm","Escribir por WhatsApp");w.target="_blank";w.rel="noopener";
+  w.href=mp?waLink(p.phone,"Hola "+p.name+", vi tu propiedad en Ladrillo Hub ("+fmt(p.price)+"). Tengo un comprador que encaja, ¿hablamos del reparto?"):waLink(a.phone||"","Hola "+(a.nombre||"")+", tengo una propiedad para tu pedido ("+resumen(x)+"). ¿Hablamos del reparto?");
+  d.append(w);
+  if(mp&&markers.get(p.id)){const v=mk("button","btn ghost sm","Ver en el mapa");v.type="button";v.onclick=()=>{closePanel();deep=p.id;openDeep()};d.append(v)}
+  b.append(d)})}
+$("#red").onclick=openRed;
+
+load();setInterval(()=>{if(!document.hidden)load()},60000);
 </script>
 </body>
 </html>
